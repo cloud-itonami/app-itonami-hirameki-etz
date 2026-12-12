@@ -1,0 +1,87 @@
+{
+  "ontologyRid": "ri.ontology.itonami.ontology.app-itonami-hirameki-etz",
+  "ontologyApiName": "app-itonami-hirameki-etz",
+  "ontologySha256": "fbd3edfd9efc513e3fa1378127a0e89f6ed3faf2de87e01148244ab6d53844a1",
+  "ontologyMetadataSha256": "05ba6780a459a2ebaf9f6938cecfbebbd326aa7e528c9cd9bb1adc1fdd7cda5f",
+  "sdkTreeSha256": "872cb08e7cbf9d16b363c5429a49a70ac3964b67b80b9eb32b911221a7b8719e",
+  "sdkSha256": "efcdf7cf4ff2d83f8d8e9ba4c26cdc360bc8ca1a780d87602521d52f42f42dff",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "92969d04363f8161070cd21a4bd0928ccdfba94b93068f7422aeab7b74986a87"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "35602f7df3dacebcc5b972d8936128142cb83dded2c8615c1f48c97d9c205254"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "38f78b745cf9d8fd3295ae3108d09b77139e3c1b5df76b5b5ba9e5d5ce9fcb87"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateHiramekiCharterGate.ts",
+      "sha256": "47b5bf7778538eeac06d9a31511363fcb81ec5517d9dbaa73e660d147d6c13b8"
+    },
+    {
+      "path": "sdk/ontology/actions/recordFieldObservation.ts",
+      "sha256": "c6da17a78251bafa32e0c815996a8baf37255c52fed1d81033589af8e8469563"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHiramekiGateReceipt.ts",
+      "sha256": "d2fd6a7a8ba33919122e325b770f8641f02a039fbbdbbf6529c810e761f670dc"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPatentReleaseClock.ts",
+      "sha256": "930bee40188e6166510a87fdc04f41137b4c2e560f2947b9e90fe47bc0acba42"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "b2a8735509856202117ce2a23c248a150d51b1f61c314046ae938700d8cc464d"
+    },
+    {
+      "path": "sdk/ontology/interfaces/HiramekiGovernedArtifact.ts",
+      "sha256": "6a5a00d1ee9f9f3381eb4bb8a77fd2f8eaacc3ed9c0bd5c9474da48c865e176f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cb47b4079c14d4a5cce3122228add839b138f6ddac81f0b2143cf32ca9ce3366"
+    },
+    {
+      "path": "sdk/ontology/objects/CpcSectionAggregate.ts",
+      "sha256": "492192514028079b8f38fdea58d0dd06df27023b602e8de4bcb5da003df21fbf"
+    },
+    {
+      "path": "sdk/ontology/objects/DatasetArtifactContract.ts",
+      "sha256": "5b40ad4013ee4c6d840dde90b3058a88199338df431d414143ec91fa5f1d6322"
+    },
+    {
+      "path": "sdk/ontology/objects/HiramekiCharterGate.ts",
+      "sha256": "881593781138b4add4abcb1f794ec80fe2cfff5a8f8588fe4b3342cf6189e9ff"
+    },
+    {
+      "path": "sdk/ontology/objects/HiramekiGateReceipt.ts",
+      "sha256": "40bbc12b72321dc37f4d3ccbd24605a04f137f7e93be35aefff0bb09d285997f"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicPatentRecord.ts",
+      "sha256": "0364886a3b7fa4e6959838097684bd1343c3ccbe34c686c794fef50fe6e467d0"
+    },
+    {
+      "path": "sdk/ontology/objects/ReleaseMapSnapshot.ts",
+      "sha256": "26ce8e26769bfa6f680a057c122cd734d18f788f8ebc9024a9ff9861ff1c68e1"
+    },
+    {
+      "path": "sdk/ontology/objects/TechnologyField.ts",
+      "sha256": "4a44f29915ab9820ca848ab927700f64177ecc497ba6825436c894cf6073f3c1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

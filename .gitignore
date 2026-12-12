@@ -1,2 +1,8 @@
 /target/
 /data/persisted/
+.cpcache/
+__pycache__/
+*.pyc
+.nbb/
+node_modules/
+osdk/sdk/dist/
