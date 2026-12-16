@@ -11,23 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordHiramekiGateReceipt {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allNineGatesPassed: {
-      displayName: 'AllNineGatesPassed';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    datasetContractVerified: {
-      displayName: 'DatasetContractVerified';
+    chokepointRiskLevel: {
+      displayName: 'ChokepointRiskLevel';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
+    };
+    decisionRationale: {
+      displayName: 'DecisionRationale';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,77 +41,59 @@ export namespace recordHiramekiGateReceipt {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionPlane: {
-      displayName: 'ExecutionPlane';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateId: {
-      displayName: 'GateId';
+    isFinal: {
+      displayName: 'IsFinal';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ontologyEdnSha256: {
-      displayName: 'OntologyEdnSha256';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    receiptId: {
-      displayName: 'ReceiptId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reviewedProvidersOnly: {
-      displayName: 'ReviewedProvidersOnly';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    sdkSha256: {
-      displayName: 'SdkSha256';
+    issuedAt: {
+      displayName: 'IssuedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    receiptDigest: {
+      displayName: 'ReceiptDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sdkTreeSha256: {
-      displayName: 'SdkTreeSha256';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    seedSha256: {
-      displayName: 'SeedSha256';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    snapshotId: {
-      displayName: 'SnapshotId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    unrepresentableVerified: {
-      displayName: 'UnrepresentableVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -113,59 +101,47 @@ export namespace recordHiramekiGateReceipt {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Record an auditable HiramekiGateReceipt attesting G1-G9 charter compliance, unrepresentable predicates, G9 dataset contract, and deterministic SHA-256 digests.
+   * Creates an immutable gate receipt capturing the outcome of a charter gate evaluation, including chokepoint risk level and decision rationale.
    */
   export interface Params {
-    readonly allNineGatesPassed: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly datasetContractVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly chokepointRiskLevel: ActionParam.PrimitiveType<'string'>;
 
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly decisionRationale: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
+    readonly isFinal?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly ontologyEdnSha256: ActionParam.PrimitiveType<'string'>;
+    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly receiptId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewedProvidersOnly: ActionParam.PrimitiveType<'boolean'>;
+    readonly receiptDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly sdkSha256: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sdkTreeSha256: ActionParam.PrimitiveType<'string'>;
-
-    readonly seedSha256: ActionParam.PrimitiveType<'string'>;
-
-    readonly snapshotId: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
-
-    readonly unrepresentableVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record an auditable HiramekiGateReceipt attesting G1-G9 charter compliance, unrepresentable predicates, G9 dataset contract, and deterministic SHA-256 digests.
+     * Creates an immutable gate receipt capturing the outcome of a charter gate evaluation, including chokepoint risk level and decision rationale.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordHiramekiGateReceipt.Params,
@@ -180,31 +156,33 @@ export namespace recordHiramekiGateReceipt {
 }
 
 /**
- * Record an auditable HiramekiGateReceipt attesting G1-G9 charter compliance, unrepresentable predicates, G9 dataset contract, and deterministic SHA-256 digests.
- * @param {ActionParam.PrimitiveType<"boolean">} allNineGatesPassed
- * @param {ActionParam.PrimitiveType<"boolean">} datasetContractVerified
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Creates an immutable gate receipt capturing the outcome of a charter gate evaluation, including chokepoint risk level and decision rationale.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} chokepointRiskLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} decisionRationale
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionPlane
- * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"string">} ontologyEdnSha256
- * @param {ActionParam.PrimitiveType<"string">} receiptId
- * @param {ActionParam.PrimitiveType<"boolean">} reviewedProvidersOnly
- * @param {ActionParam.PrimitiveType<"string">} sdkSha256
- * @param {ActionParam.PrimitiveType<"string">} sdkTreeSha256
- * @param {ActionParam.PrimitiveType<"string">} seedSha256
- * @param {ActionParam.PrimitiveType<"string">} snapshotId
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"boolean">} unrepresentableVerified
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFinal]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} receiptDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface recordHiramekiGateReceipt extends ActionDefinition<recordHiramekiGateReceipt.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordHiramekiGateReceipt';
-    description: 'Record an auditable HiramekiGateReceipt attesting G1-G9 charter compliance, unrepresentable predicates, G9 dataset contract, and deterministic SHA-256 digests.';
-    displayName: 'RecordHiramekiGateReceipt';
+    description: 'Creates an immutable gate receipt capturing the outcome of a charter gate evaluation, including chokepoint risk level and decision rationale.';
+    displayName: 'Record Hirameki Gate Receipt';
     modifiedEntities: {
       HiramekiGateReceipt: {
         created: true;

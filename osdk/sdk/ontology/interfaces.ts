@@ -1,1 +1,1 @@
-export { HiramekiGovernedArtifact } from './interfaces/HiramekiGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';

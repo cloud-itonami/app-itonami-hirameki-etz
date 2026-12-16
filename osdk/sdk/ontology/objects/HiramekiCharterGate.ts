@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReleaseMapSnapshot } from './ReleaseMapSnapshot.js';
 import type { HiramekiGateReceipt } from './HiramekiGateReceipt.js';
+import type { TechnologyField } from './TechnologyField.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,69 +20,48 @@ import type {
 
 export namespace HiramekiCharterGate {
   export type PropertyKeys =
-    | 'actorGlyph'
-    | 'actorId'
-    | 'adrId'
-    | 'appIdentifier'
-    | 'credentialCardsAdr'
-    | 'dryRunVerified'
+    | 'admittedAt'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'gateCode'
-    | 'gateId'
+    | 'executionPlane'
     | 'gateName'
-    | 'greenCrossAdr'
-    | 'passed'
-    | 'reviewedProvidersOnly'
-    | 'ruleSummary'
-    | 'snapshotId'
-    | 'status'
-    | 'unrepresentableEnforced'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'gateStatus'
+    | 'governanceStatus'
+    | 'isBlocking'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly gateReceipts: HiramekiGateReceipt.ObjectSet;
-    readonly releaseMapSnapshot: $SingleLinkAccessor<ReleaseMapSnapshot>;
+    readonly governedFields: TechnologyField.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorGlyph'
+     *   display name: 'AdmittedAt'
      */
-    readonly actorGlyph: $PropType['string'] | undefined;
+    readonly admittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdrId'
+     *   display name: 'CreatedAt'
      */
-    readonly adrId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AppIdentifier'
-     */
-    readonly appIdentifier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CredentialCardsAdr'
-     */
-    readonly credentialCardsAdr: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,21 +71,21 @@ export namespace HiramekiCharterGate {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateCode'
+     *   display name: 'ExecutionPlane'
      */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
+    readonly executionPlane: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,57 +95,45 @@ export namespace HiramekiCharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'GreenCrossAdr'
+     *   display name: 'GateStatus'
      */
-    readonly greenCrossAdr: $PropType['string'] | undefined;
+    readonly gateStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'GovernanceStatus'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedProvidersOnly'
+     *   display name: 'IsBlocking'
      */
-    readonly reviewedProvidersOnly: $PropType['boolean'] | undefined;
+    readonly isBlocking: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleSummary'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ruleSummary: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly snapshotId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnrepresentableEnforced'
-     */
-    readonly unrepresentableEnforced: $PropType['boolean'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -186,16 +155,16 @@ export interface HiramekiCharterGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HiramekiCharterGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HiramekiCharterGate.ObjectSet;
     props: HiramekiCharterGate.Props;
     linksType: HiramekiCharterGate.Links;
     strictProps: HiramekiCharterGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'HiramekiCharterGate';
-    description: 'Structural charter gate evaluation (G1-G9 from manifest.edn / ADR-2606212200) enforcing unrepresentable predicates, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).';
+    description: 'A governance checkpoint that validates whether a technology field may proceed from VALIDATE_ONLY to VALIDATE_AND_EXECUTE under ADR-2606212200.';
     displayName: 'Hirameki Charter Gate';
     icon: {
       type: 'blueprint';
@@ -204,55 +173,39 @@ export interface HiramekiCharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       gateReceipts: $ObjectMetadata.Link<HiramekiGateReceipt, true>;
-      releaseMapSnapshot: $ObjectMetadata.Link<ReleaseMapSnapshot, false>;
+      governedFields: $ObjectMetadata.Link<TechnologyField, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorGlyph'
+       *   display name: 'AdmittedAt'
        */
-      actorGlyph: $PropertyDef<'string', 'nullable', 'single'>;
+      admittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdrId'
+       *   display name: 'CreatedAt'
        */
-      adrId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AppIdentifier'
-       */
-      appIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CredentialCardsAdr'
-       */
-      credentialCardsAdr: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,21 +215,21 @@ export interface HiramekiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateCode'
+       *   display name: 'ExecutionPlane'
        */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -286,61 +239,49 @@ export interface HiramekiCharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GreenCrossAdr'
+       *   display name: 'GateStatus'
        */
-      greenCrossAdr: $PropertyDef<'string', 'nullable', 'single'>;
+      gateStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'GovernanceStatus'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedProvidersOnly'
+       *   display name: 'IsBlocking'
        */
-      reviewedProvidersOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleSummary'
+       *   display name: 'OntologyVerificationState'
        */
-      ruleSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnrepresentableEnforced'
-       */
-      unrepresentableEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.HiramekiCharterGate';
     status: 'ACTIVE';
-    titleProperty: 'gateCode';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -350,7 +291,7 @@ export const HiramekiCharterGate = {
   type: 'object',
   apiName: 'HiramekiCharterGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HiramekiCharterGate',

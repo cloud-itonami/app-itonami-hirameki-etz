@@ -2,8 +2,8 @@
   "actionTypes": {
     "evaluate-hirameki-charter-gate": {
       "apiName": "evaluate-hirameki-charter-gate",
-      "description": "Evaluate and record a HiramekiCharterGate enforcing G1-G9 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.",
-      "displayName": "EvaluateHiramekiCharterGate",
+      "description": "Evaluates whether a charter gate should transition from PENDING to APPROVED or REJECTED based on chokepoint risk and validation digest consistency.",
+      "displayName": "Evaluate Hirameki Charter Gate",
       "operations": [
         {
           "objectTypeApiName": "HiramekiCharterGate",
@@ -11,777 +11,30 @@
         }
       ],
       "parameters": {
-        "actorGlyph": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorGlyph",
-          "required": true,
-          "typeClasses": []
-        },
-        "actorId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ActorId",
-          "required": true,
-          "typeClasses": []
-        },
-        "adrId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AdrId",
-          "required": true,
-          "typeClasses": []
-        },
-        "appIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AppIdentifier",
-          "required": true,
-          "typeClasses": []
-        },
-        "credentialCardsAdr": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CredentialCardsAdr",
-          "required": true,
-          "typeClasses": []
-        },
-        "dryRunVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DryRunVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateCode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "G1",
-                    "value": "G1"
-                  },
-                  {
-                    "displayName": "G2",
-                    "value": "G2"
-                  },
-                  {
-                    "displayName": "G3",
-                    "value": "G3"
-                  },
-                  {
-                    "displayName": "G4",
-                    "value": "G4"
-                  },
-                  {
-                    "displayName": "G5",
-                    "value": "G5"
-                  },
-                  {
-                    "displayName": "G6",
-                    "value": "G6"
-                  },
-                  {
-                    "displayName": "G7",
-                    "value": "G7"
-                  },
-                  {
-                    "displayName": "G8",
-                    "value": "G8"
-                  },
-                  {
-                    "displayName": "G9",
-                    "value": "G9"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gateName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GateName",
-          "required": true,
-          "typeClasses": []
-        },
-        "greenCrossAdr": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GreenCrossAdr",
-          "required": true,
-          "typeClasses": []
-        },
-        "passed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Passed",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewedProvidersOnly": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ReviewedProvidersOnly",
-          "required": true,
-          "typeClasses": []
-        },
-        "ruleSummary": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleSummary",
-          "required": true,
-          "typeClasses": []
-        },
-        "snapshotId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SnapshotId",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "observed",
-                    "value": "observed"
-                  },
-                  {
-                    "displayName": "evaluated",
-                    "value": "evaluated"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "unrepresentableEnforced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "UnrepresentableEnforced",
-          "required": true,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verifiedAt": {
+        "admittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "VerifiedAt",
-          "required": true,
+          "displayName": "AdmittedAt",
+          "required": false,
           "typeClasses": []
-        }
-      },
-      "rid": "ri.action.evaluate-hirameki-charter-gate",
-      "status": "ACTIVE"
-    },
-    "record-field-observation": {
-      "apiName": "record-field-observation",
-      "description": "Record an observed CPC technology field concentration and release-readiness route while enforcing G1/G3/G4/G6 fail-closed charter gates.",
-      "displayName": "RecordFieldObservation",
-      "operations": [
-        {
-          "objectTypeApiName": "TechnologyField",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "chokepointRisk": {
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChokepointRisk",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "low",
-                    "value": "low"
-                  },
-                  {
-                    "displayName": "moderate",
-                    "value": "moderate"
-                  },
-                  {
-                    "displayName": "high",
-                    "value": "high"
-                  },
-                  {
-                    "displayName": "critical",
-                    "value": "critical"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "cpcSection": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CpcSection",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "A",
-                    "value": "A"
-                  },
-                  {
-                    "displayName": "B",
-                    "value": "B"
-                  },
-                  {
-                    "displayName": "C",
-                    "value": "C"
-                  },
-                  {
-                    "displayName": "D",
-                    "value": "D"
-                  },
-                  {
-                    "displayName": "E",
-                    "value": "E"
-                  },
-                  {
-                    "displayName": "F",
-                    "value": "F"
-                  },
-                  {
-                    "displayName": "G",
-                    "value": "G"
-                  },
-                  {
-                    "displayName": "H",
-                    "value": "H"
-                  },
-                  {
-                    "displayName": "Y",
-                    "value": "Y"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "cpcSubclass": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CpcSubclass",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "designAround": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DesignAround",
-          "required": true,
-          "typeClasses": []
-        },
-        "dryRunVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DryRunVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "equitySignal": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EquitySignal",
-          "required": true,
-          "typeClasses": []
-        },
-        "essentiality": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Essentiality",
-          "required": true,
-          "typeClasses": []
-        },
-        "exclusivityLoad": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ExclusivityLoad",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "expiredShare": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ExpiredShare",
-          "required": true,
-          "typeClasses": []
-        },
-        "expiringSoonShare": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ExpiringSoonShare",
-          "required": true,
-          "typeClasses": []
-        },
-        "fieldId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FieldId",
-          "required": true,
-          "typeClasses": []
-        },
-        "ftoOpinion": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "FtoOpinion",
-          "required": true,
-          "typeClasses": []
-        },
-        "infringementVerdict": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "InfringementVerdict",
-          "required": true,
-          "typeClasses": []
-        },
-        "name": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Name",
-          "required": true,
-          "typeClasses": []
-        },
-        "namedHhi": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "NamedHhi",
-          "required": true,
-          "typeClasses": []
-        },
-        "note": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Note",
-          "required": true,
-          "typeClasses": []
-        },
-        "openLicenseShare": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "OpenLicenseShare",
-          "required": true,
-          "typeClasses": []
-        },
-        "patentsEst": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PatentsEst",
-          "required": true,
-          "typeClasses": []
-        },
-        "personInventorTargeted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PersonInventorTargeted",
-          "required": true,
-          "typeClasses": []
-        },
-        "refYear": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RefYear",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseReadiness": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ReleaseReadiness",
-          "required": true,
-          "typeClasses": []
-        },
-        "route": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Route",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "release",
-                    "value": "release"
-                  },
-                  {
-                    "displayName": "open-license",
-                    "value": "open-license"
-                  },
-                  {
-                    "displayName": "de-monopolization",
-                    "value": "de-monopolization"
-                  },
-                  {
-                    "displayName": "monitor",
-                    "value": "monitor"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "snapshotId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SnapshotId",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourcing": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Sourcing",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "representative",
-                    "value": "representative"
-                  },
-                  {
-                    "displayName": "authoritative",
-                    "value": "authoritative"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "observed",
-                    "value": "observed"
-                  },
-                  {
-                    "displayName": "evaluated",
-                    "value": "evaluated"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "topAssignee": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TopAssignee",
-          "required": true,
-          "typeClasses": []
-        },
-        "topAssigneeShare": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TopAssigneeShare",
-          "required": true,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "verifiedAt": {
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "VerifiedAt",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-field-observation",
-      "status": "ACTIVE"
-    },
-    "record-hirameki-gate-receipt": {
-      "apiName": "record-hirameki-gate-receipt",
-      "description": "Record an auditable HiramekiGateReceipt attesting G1-G9 charter compliance, unrepresentable predicates, G9 dataset contract, and deterministic SHA-256 digests.",
-      "displayName": "RecordHiramekiGateReceipt",
-      "operations": [
-        {
-          "objectTypeApiName": "HiramekiGateReceipt",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "allNineGatesPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AllNineGatesPassed",
-          "required": true,
-          "typeClasses": []
-        },
-        "datasetContractVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DatasetContractVerified",
-          "required": true,
-          "typeClasses": []
-        },
-        "dryRunVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "DryRunVerified",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -791,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -828,108 +90,32 @@
           "description": "",
           "displayName": "ExecutionPlane",
           "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "local-node24",
-                    "value": "local-node24"
-                  },
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "github-ci",
-                    "value": "github-ci"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
+          "typeClasses": []
         },
-        "gateId": {
+        "gateName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GateId",
+          "displayName": "GateName",
           "required": true,
           "typeClasses": []
         },
-        "ontologyEdnSha256": {
+        "gateStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OntologyEdnSha256",
+          "displayName": "GateStatus",
           "required": true,
           "typeClasses": []
         },
-        "receiptId": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReceiptId",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewedProvidersOnly": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ReviewedProvidersOnly",
-          "required": true,
-          "typeClasses": []
-        },
-        "sdkSha256": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SdkSha256",
-          "required": true,
-          "typeClasses": []
-        },
-        "sdkTreeSha256": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SdkTreeSha256",
-          "required": true,
-          "typeClasses": []
-        },
-        "seedSha256": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SeedSha256",
-          "required": true,
-          "typeClasses": []
-        },
-        "snapshotId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SnapshotId",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
+          "displayName": "GovernanceStatus",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -937,16 +123,12 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "verified",
-                    "value": "verified"
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "observed",
-                    "value": "observed"
-                  },
-                  {
-                    "displayName": "evaluated",
-                    "value": "evaluated"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
                     "displayName": "recorded",
@@ -963,13 +145,40 @@
             }
           }
         },
-        "unrepresentableVerified": {
+        "isBlocking": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "UnrepresentableVerified",
-          "required": true,
+          "displayName": "IsBlocking",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -980,55 +189,64 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "VerifiedAt",
-          "required": true,
-          "typeClasses": []
         }
       },
-      "rid": "ri.action.record-hirameki-gate-receipt",
+      "rid": "ri.action.evaluate-hirameki-charter-gate",
       "status": "ACTIVE"
     },
-    "record-patent-release-clock": {
-      "apiName": "record-patent-release-clock",
-      "description": "Record an exemplar public patent release-clock observation (the gated object, never an imposing holder per G2; no design-around per G4; no person inventor per G6).",
-      "displayName": "RecordPatentReleaseClock",
+    "freeze-release-map-snapshot": {
+      "apiName": "freeze-release-map-snapshot",
+      "description": "Marks a release map snapshot as frozen and immutable, preventing further artifact or patent record additions.",
+      "displayName": "Freeze Release Map Snapshot",
       "operations": [
         {
-          "objectTypeApiName": "PublicPatentRecord",
+          "objectTypeApiName": "ReleaseMapSnapshot",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "assignee": {
+        "artifactCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ArtifactCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Assignee",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "designAround": {
+        "capturedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "DesignAround",
-          "required": true,
+          "displayName": "CapturedAt",
+          "required": false,
           "typeClasses": []
         },
-        "dryRunVerified": {
+        "coverageRatio": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "DryRunVerified",
+          "displayName": "CoverageRatio",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -1041,12 +259,12 @@
           "required": true,
           "typeClasses": []
         },
-        "essentiality": {
+        "entityId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Essentiality",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -1077,39 +295,12 @@
             }
           }
         },
-        "fieldId": {
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FieldId",
-          "required": true,
-          "typeClasses": []
-        },
-        "filingYear": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FilingYear",
-          "required": true,
-          "typeClasses": []
-        },
-        "grantYear": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GrantYear",
-          "required": true,
-          "typeClasses": []
-        },
-        "jurisdiction": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Jurisdiction",
+          "displayName": "GovernanceStatus",
           "required": true,
           "typeClasses": [],
           "validation": {
@@ -1117,239 +308,12 @@
               "allowedValues": {
                 "options": [
                   {
-                    "displayName": "us",
-                    "value": "us"
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "ep",
-                    "value": "ep"
-                  },
-                  {
-                    "displayName": "wo",
-                    "value": "wo"
-                  },
-                  {
-                    "displayName": "jp",
-                    "value": "jp"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "note": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Note",
-          "required": true,
-          "typeClasses": []
-        },
-        "openLicense": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OpenLicense",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "none",
-                    "value": "none"
-                  },
-                  {
-                    "displayName": "pledge",
-                    "value": "pledge"
-                  },
-                  {
-                    "displayName": "pool",
-                    "value": "pool"
-                  },
-                  {
-                    "displayName": "royalty-free-standard",
-                    "value": "royalty-free-standard"
-                  },
-                  {
-                    "displayName": "mpp",
-                    "value": "mpp"
-                  },
-                  {
-                    "displayName": "public-domain",
-                    "value": "public-domain"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "patentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PatentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "patentImposesOn": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PatentImposesOn",
-          "required": true,
-          "typeClasses": []
-        },
-        "patentStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PatentStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "granted",
-                    "value": "granted"
-                  },
-                  {
-                    "displayName": "expired",
-                    "value": "expired"
-                  },
-                  {
-                    "displayName": "pending",
-                    "value": "pending"
-                  },
-                  {
-                    "displayName": "lapsed",
-                    "value": "lapsed"
-                  },
-                  {
-                    "displayName": "withdrawn",
-                    "value": "withdrawn"
-                  },
-                  {
-                    "displayName": "public-domain",
-                    "value": "public-domain"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "personInventorData": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PersonInventorData",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReleaseStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "public-domain",
-                    "value": "public-domain"
-                  },
-                  {
-                    "displayName": "expiring-soon",
-                    "value": "expiring-soon"
-                  },
-                  {
-                    "displayName": "in-force",
-                    "value": "in-force"
-                  },
-                  {
-                    "displayName": "pending",
-                    "value": "pending"
-                  },
-                  {
-                    "displayName": "lapsed-released",
-                    "value": "lapsed-released"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "sourcing": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Sourcing",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "representative",
-                    "value": "representative"
-                  },
-                  {
-                    "displayName": "authoritative",
-                    "value": "authoritative"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "observed",
-                    "value": "observed"
-                  },
-                  {
-                    "displayName": "evaluated",
-                    "value": "evaluated"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
                     "displayName": "recorded",
@@ -1366,22 +330,58 @@
             }
           }
         },
-        "termYears": {
+        "isFrozen": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "TermYears",
-          "required": true,
+          "displayName": "IsFrozen",
+          "required": false,
           "typeClasses": []
         },
-        "title": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Title",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "patentRecordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PatentRecordCount",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "snapshotVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SnapshotVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
           "typeClasses": []
         },
         "validationDigest": {
@@ -1392,22 +392,604 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        }
+      },
+      "rid": "ri.action.freeze-release-map-snapshot",
+      "status": "ACTIVE"
+    },
+    "record-field-observation": {
+      "apiName": "record-field-observation",
+      "description": "Records a new observation against a technology field, updating the observation count and last observed timestamp.",
+      "displayName": "Record Field Observation",
+      "operations": [
+        {
+          "objectTypeApiName": "TechnologyField",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
         },
-        "verifiedAt": {
+        "cpcSectionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CpcSectionCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "VerifiedAt",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
-        "yearsToExpiry": {
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "fieldName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FieldName",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastObservedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastObservedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "observationCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "YearsToExpiry",
+          "displayName": "ObservationCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routeKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteKind",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-field-observation",
+      "status": "ACTIVE"
+    },
+    "record-hirameki-gate-receipt": {
+      "apiName": "record-hirameki-gate-receipt",
+      "description": "Creates an immutable gate receipt capturing the outcome of a charter gate evaluation, including chokepoint risk level and decision rationale.",
+      "displayName": "Record Hirameki Gate Receipt",
+      "operations": [
+        {
+          "objectTypeApiName": "HiramekiGateReceipt",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chokepointRiskLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChokepointRiskLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decisionRationale": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DecisionRationale",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isFinal": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFinal",
+          "required": false,
+          "typeClasses": []
+        },
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "receiptDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-hirameki-gate-receipt",
+      "status": "ACTIVE"
+    },
+    "record-patent-release-clock": {
+      "apiName": "record-patent-release-clock",
+      "description": "Updates the release clock start and expiry timestamps on a patent record, triggering downstream release map recalculation.",
+      "displayName": "Record Patent Release Clock",
+      "operations": [
+        {
+          "objectTypeApiName": "PublicPatentRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jurisdiction": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Jurisdiction",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "openLicenseKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OpenLicenseKind",
+          "required": false,
+          "typeClasses": []
+        },
+        "patentNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PatentNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "patentStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PatentStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "releaseClockExpiry": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReleaseClockExpiry",
+          "required": false,
+          "typeClasses": []
+        },
+        "releaseClockStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReleaseClockStart",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
         }
@@ -1418,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "HiramekiGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.HiramekiGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.HiramekiGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "status": {
-          "apiName": "status",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.HiramekiGovernedArtifact.status",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.HiramekiGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "HiramekiGovernedArtifact",
-      "description": "Common interface for cloud-itonami/app-itonami-hirameki-etz (Hirameki 閃) objects governed under charter gates G1-G9 (ADR-2606212200), Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-      "displayName": "Hirameki Governed Artifact",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.HiramekiGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.HiramekiGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "status": {
-          "apiName": "status",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance status.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.HiramekiGovernedArtifact.status",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.HiramekiGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.HiramekiGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "CpcSectionAggregate": {
+    "DatasetArtifactContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HiramekiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1538,231 +1112,18 @@
       "linkTypes": [
         {
           "apiName": "technologyFields",
-          "cardinality": "MANY",
-          "displayName": "Technology Field",
-          "linkTypeRid": "ri.CpcSectionAggregate.section-technology-fields.TechnologyField",
+          "cardinality": "ONE",
+          "displayName": "technologyFields",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TechnologyField.technology-field-has-dataset-contract.DatasetArtifactContract",
           "objectTypeApiName": "TechnologyField",
           "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "CpcSectionAggregate",
-        "datasources": [],
-        "description": "Derived aggregate over a CPC section (A..H, Y) recording field count, mean exclusivity load, and release-routed field count.",
-        "displayName": "CPC Section Aggregate",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
         },
-        "pluralDisplayName": "",
-        "primaryKey": "sectionId",
-        "properties": {
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.CpcSectionAggregate.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.CpcSectionAggregate.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.CpcSectionAggregate.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fieldCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FieldCount",
-            "rid": "ri.CpcSectionAggregate.fieldCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isCovered": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCovered",
-            "rid": "ri.CpcSectionAggregate.isCovered",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "meanExclusivityLoad": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MeanExclusivityLoad",
-            "rid": "ri.CpcSectionAggregate.meanExclusivityLoad",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "refYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RefYear",
-            "rid": "ri.CpcSectionAggregate.refYear",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releaseRoutedCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ReleaseRoutedCount",
-            "rid": "ri.CpcSectionAggregate.releaseRoutedCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sectionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SectionId",
-            "rid": "ri.CpcSectionAggregate.sectionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sectionName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SectionName",
-            "rid": "ri.CpcSectionAggregate.sectionName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "snapshotId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SnapshotId",
-            "rid": "ri.CpcSectionAggregate.snapshotId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourcing": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Sourcing",
-            "rid": "ri.CpcSectionAggregate.sourcing",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.CpcSectionAggregate.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.CpcSectionAggregate.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.CpcSectionAggregate.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.CpcSectionAggregate",
-        "status": "ACTIVE",
-        "titleProperty": "sectionName"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "DatasetArtifactContract": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "HiramekiGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
         {
-          "apiName": "releaseMapSnapshot",
-          "cardinality": "ONE",
-          "displayName": "Release Map Snapshot",
-          "foreignKeyPropertyApiName": "snapshotId",
-          "linkTypeRid": "ri.ReleaseMapSnapshot.snapshot-dataset-artifacts.DatasetArtifactContract",
+          "apiName": "snapshots",
+          "cardinality": "MANY",
+          "displayName": "snapshots",
+          "linkTypeRid": "ri.DatasetArtifactContract.dataset-contract-included-in-snapshot.ReleaseMapSnapshot",
           "objectTypeApiName": "ReleaseMapSnapshot",
           "status": "ACTIVE"
         }
@@ -1771,7 +1132,7 @@
         "aliases": [],
         "apiName": "DatasetArtifactContract",
         "datasources": [],
-        "description": "Pinned com-itonami-hirameki-patents repository artifact contract carrying revision and CIDv1 raw/sha2-256 content-addressing metadata (G9).",
+        "description": "A contract governing the lifecycle of a dataset artifact, including its sourcing, licensing, and governance status.",
         "displayName": "Dataset Artifact Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1779,62 +1140,50 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "artifactId",
+        "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "artifactName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.DatasetArtifactContract.artifactId",
+            "displayName": "ArtifactName",
+            "rid": "ri.DatasetArtifactContract.artifactName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "bytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Bytes",
-            "rid": "ri.DatasetArtifactContract.bytes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cidv1": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Cidv1",
-            "rid": "ri.DatasetArtifactContract.cidv1",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatasetArtifactContract.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contentAddressed": {
+          "contractDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentAddressed",
-            "rid": "ri.DatasetArtifactContract.contentAddressed",
+            "displayName": "ContractDigest",
+            "rid": "ri.DatasetArtifactContract.contractDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunVerified": {
+          "createdAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "DryRunVerified",
-            "rid": "ri.DatasetArtifactContract.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.DatasetArtifactContract.createdAt",
             "status": {
               "type": "active"
             },
@@ -1853,6 +1202,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DatasetArtifactContract.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1865,72 +1226,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fileName": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FileName",
-            "rid": "ri.DatasetArtifactContract.fileName",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DatasetArtifactContract.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "repository": {
+          "isEnforceable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "Repository",
-            "rid": "ri.DatasetArtifactContract.repository",
+            "displayName": "IsEnforceable",
+            "rid": "ri.DatasetArtifactContract.isEnforceable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "revision": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Revision",
-            "rid": "ri.DatasetArtifactContract.revision",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatasetArtifactContract.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotId": {
+          "operationStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SnapshotId",
-            "rid": "ri.DatasetArtifactContract.snapshotId",
+            "displayName": "OperationStatus",
+            "rid": "ri.DatasetArtifactContract.operationStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "releaseStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.DatasetArtifactContract.status",
+            "displayName": "ReleaseStatus",
+            "rid": "ri.DatasetArtifactContract.releaseStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "substrate": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Substrate",
-            "rid": "ri.DatasetArtifactContract.substrate",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatasetArtifactContract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SignedAt",
+            "rid": "ri.DatasetArtifactContract.signedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DatasetArtifactContract.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1948,30 +1333,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.DatasetArtifactContract.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.DatasetArtifactContract",
         "status": "ACTIVE",
-        "titleProperty": "fileName"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HiramekiCharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HiramekiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1980,20 +1353,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "releaseMapSnapshot",
-          "cardinality": "ONE",
-          "displayName": "Release Map Snapshot",
-          "foreignKeyPropertyApiName": "snapshotId",
-          "linkTypeRid": "ri.ReleaseMapSnapshot.snapshot-charter-gates.HiramekiCharterGate",
-          "objectTypeApiName": "ReleaseMapSnapshot",
+          "apiName": "gateReceipts",
+          "cardinality": "MANY",
+          "displayName": "gateReceipts",
+          "linkTypeRid": "ri.HiramekiCharterGate.hirameki-charter-gate-produced-receipt.HiramekiGateReceipt",
+          "objectTypeApiName": "HiramekiGateReceipt",
           "status": "ACTIVE"
         },
         {
-          "apiName": "gateReceipts",
+          "apiName": "governedFields",
           "cardinality": "MANY",
-          "displayName": "Hirameki Gate Receipt",
-          "linkTypeRid": "ri.HiramekiCharterGate.gate-receipts.HiramekiGateReceipt",
-          "objectTypeApiName": "HiramekiGateReceipt",
+          "displayName": "governedFields",
+          "linkTypeRid": "ri.HiramekiCharterGate.hirameki-charter-gate-governs-field.TechnologyField",
+          "objectTypeApiName": "TechnologyField",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hirameki-etz-governance-to-repository-anchor.HiramekiCharterGate",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hirameki-etz-governance-to-canonical-parent.HiramekiCharterGate",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2001,7 +1391,7 @@
         "aliases": [],
         "apiName": "HiramekiCharterGate",
         "datasources": [],
-        "description": "Structural charter gate evaluation (G1-G9 from manifest.edn / ADR-2606212200) enforcing unrepresentable predicates, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
+        "description": "A governance checkpoint that validates whether a technology field may proceed from VALIDATE_ONLY to VALIDATE_AND_EXECUTE under ADR-2606212200.",
         "displayName": "Hirameki Charter Gate",
         "icon": {
           "color": "#2D72D2",
@@ -2009,74 +1399,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "gateId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorGlyph": {
+          "admittedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ActorGlyph",
-            "rid": "ri.HiramekiCharterGate.actorGlyph",
+            "displayName": "AdmittedAt",
+            "rid": "ri.HiramekiCharterGate.admittedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "actorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.HiramekiCharterGate.actorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HiramekiCharterGate.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "adrId": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "AdrId",
-            "rid": "ri.HiramekiCharterGate.adrId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "appIdentifier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AppIdentifier",
-            "rid": "ri.HiramekiCharterGate.appIdentifier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "credentialCardsAdr": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CredentialCardsAdr",
-            "rid": "ri.HiramekiCharterGate.credentialCardsAdr",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.HiramekiCharterGate.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.HiramekiCharterGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -2095,6 +1449,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HiramekiCharterGate.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2107,24 +1473,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateCode": {
+          "executionPlane": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateCode",
-            "rid": "ri.HiramekiCharterGate.gateCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.HiramekiCharterGate.gateId",
+            "displayName": "ExecutionPlane",
+            "rid": "ri.HiramekiCharterGate.executionPlane",
             "status": {
               "type": "active"
             },
@@ -2143,84 +1497,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "greenCrossAdr": {
+          "gateStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GreenCrossAdr",
-            "rid": "ri.HiramekiCharterGate.greenCrossAdr",
+            "displayName": "GateStatus",
+            "rid": "ri.HiramekiCharterGate.gateStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passed": {
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.HiramekiCharterGate.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isBlocking": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Passed",
-            "rid": "ri.HiramekiCharterGate.passed",
+            "displayName": "IsBlocking",
+            "rid": "ri.HiramekiCharterGate.isBlocking",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewedProvidersOnly": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ReviewedProvidersOnly",
-            "rid": "ri.HiramekiCharterGate.reviewedProvidersOnly",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ruleSummary": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleSummary",
-            "rid": "ri.HiramekiCharterGate.ruleSummary",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HiramekiCharterGate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SnapshotId",
-            "rid": "ri.HiramekiCharterGate.snapshotId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HiramekiCharterGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Status",
-            "rid": "ri.HiramekiCharterGate.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "unrepresentableEnforced": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "UnrepresentableEnforced",
-            "rid": "ri.HiramekiCharterGate.unrepresentableEnforced",
+            "displayName": "UpdatedAt",
+            "rid": "ri.HiramekiCharterGate.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2238,30 +1580,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.HiramekiCharterGate.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HiramekiCharterGate",
         "status": "ACTIVE",
-        "titleProperty": "gateCode"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HiramekiGateReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HiramekiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2272,9 +1602,9 @@
         {
           "apiName": "charterGate",
           "cardinality": "ONE",
-          "displayName": "Hirameki Charter Gate",
-          "foreignKeyPropertyApiName": "gateId",
-          "linkTypeRid": "ri.HiramekiCharterGate.gate-receipts.HiramekiGateReceipt",
+          "displayName": "charterGate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HiramekiCharterGate.hirameki-charter-gate-produced-receipt.HiramekiGateReceipt",
           "objectTypeApiName": "HiramekiCharterGate",
           "status": "ACTIVE"
         }
@@ -2283,7 +1613,7 @@
         "aliases": [],
         "apiName": "HiramekiGateReceipt",
         "datasources": [],
-        "description": "Auditable receipt recording G1-G9 charter compliance, unrepresentable predicate verification, G9 dataset contract checks, Green-Cross posture, and deterministic SHA-256 digests.",
+        "description": "An immutable receipt recording the outcome of a charter gate evaluation, including chokepoint risk assessment.",
         "displayName": "Hirameki Gate Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -2291,38 +1621,50 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "receiptId",
+        "primaryKey": "entityId",
         "properties": {
-          "allNineGatesPassed": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AllNineGatesPassed",
-            "rid": "ri.HiramekiGateReceipt.allNineGatesPassed",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HiramekiGateReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datasetContractVerified": {
+          "chokepointRiskLevel": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "DatasetContractVerified",
-            "rid": "ri.HiramekiGateReceipt.datasetContractVerified",
+            "displayName": "ChokepointRiskLevel",
+            "rid": "ri.HiramekiGateReceipt.chokepointRiskLevel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dryRunVerified": {
+          "createdAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "DryRunVerified",
-            "rid": "ri.HiramekiGateReceipt.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.HiramekiGateReceipt.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decisionRationale": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DecisionRationale",
+            "rid": "ri.HiramekiGateReceipt.decisionRationale",
             "status": {
               "type": "active"
             },
@@ -2341,6 +1683,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HiramekiGateReceipt.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2353,132 +1707,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionPlane": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionPlane",
-            "rid": "ri.HiramekiGateReceipt.executionPlane",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.HiramekiGateReceipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GateId",
-            "rid": "ri.HiramekiGateReceipt.gateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ontologyEdnSha256": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OntologyEdnSha256",
-            "rid": "ri.HiramekiGateReceipt.ontologyEdnSha256",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "receiptId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReceiptId",
-            "rid": "ri.HiramekiGateReceipt.receiptId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewedProvidersOnly": {
+          "isFinal": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ReviewedProvidersOnly",
-            "rid": "ri.HiramekiGateReceipt.reviewedProvidersOnly",
+            "displayName": "IsFinal",
+            "rid": "ri.HiramekiGateReceipt.isFinal",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sdkSha256": {
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.HiramekiGateReceipt.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SdkSha256",
-            "rid": "ri.HiramekiGateReceipt.sdkSha256",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HiramekiGateReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sdkTreeSha256": {
+          "receiptDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SdkTreeSha256",
-            "rid": "ri.HiramekiGateReceipt.sdkTreeSha256",
+            "displayName": "ReceiptDigest",
+            "rid": "ri.HiramekiGateReceipt.receiptDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seedSha256": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeedSha256",
-            "rid": "ri.HiramekiGateReceipt.seedSha256",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HiramekiGateReceipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotId": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "SnapshotId",
-            "rid": "ri.HiramekiGateReceipt.snapshotId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.HiramekiGateReceipt.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "unrepresentableVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "UnrepresentableVerified",
-            "rid": "ri.HiramekiGateReceipt.unrepresentableVerified",
+            "displayName": "UpdatedAt",
+            "rid": "ri.HiramekiGateReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2496,30 +1802,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.HiramekiGateReceipt.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HiramekiGateReceipt",
         "status": "ACTIVE",
-        "titleProperty": "gateId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PublicPatentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HiramekiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2528,11 +1822,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "technologyField",
+          "apiName": "technologyFields",
           "cardinality": "ONE",
-          "displayName": "Technology Field",
-          "foreignKeyPropertyApiName": "fieldId",
-          "linkTypeRid": "ri.TechnologyField.field-public-patents.PublicPatentRecord",
+          "displayName": "technologyFields",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TechnologyField.technology-field-has-patent-record.PublicPatentRecord",
           "objectTypeApiName": "TechnologyField",
           "status": "ACTIVE"
         }
@@ -2541,7 +1835,7 @@
         "aliases": [],
         "apiName": "PublicPatentRecord",
         "datasources": [],
-        "description": "Exemplar public patent record (the gated OBJECT, never an imposing holder per G2) carrying disclosed office status and statutory release-clock readout (G3/G4/G6).",
+        "description": "A patent filing or grant record tracked through the Hirameki release pipeline, with jurisdiction and status metadata.",
         "displayName": "Public Patent Record",
         "icon": {
           "color": "#2D72D2",
@@ -2549,38 +1843,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "patentId",
+        "primaryKey": "entityId",
         "properties": {
-          "assignee": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Assignee",
-            "rid": "ri.PublicPatentRecord.assignee",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicPatentRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "designAround": {
+          "createdAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "DesignAround",
-            "rid": "ri.PublicPatentRecord.designAround",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.PublicPatentRecord.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.PublicPatentRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -2599,12 +1881,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "essentiality": {
+          "entityId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Essentiality",
-            "rid": "ri.PublicPatentRecord.essentiality",
+            "displayName": "EntityId",
+            "rid": "ri.PublicPatentRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -2623,36 +1905,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fieldId": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FieldId",
-            "rid": "ri.PublicPatentRecord.fieldId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "filingYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FilingYear",
-            "rid": "ri.PublicPatentRecord.filingYear",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "grantYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GrantYear",
-            "rid": "ri.PublicPatentRecord.grantYear",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PublicPatentRecord.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -2671,48 +1929,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "note": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Note",
-            "rid": "ri.PublicPatentRecord.note",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicPatentRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "openLicense": {
+          "openLicenseKind": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OpenLicense",
-            "rid": "ri.PublicPatentRecord.openLicense",
+            "displayName": "OpenLicenseKind",
+            "rid": "ri.PublicPatentRecord.openLicenseKind",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "patentId": {
+          "patentNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PatentId",
-            "rid": "ri.PublicPatentRecord.patentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "patentImposesOn": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "PatentImposesOn",
-            "rid": "ri.PublicPatentRecord.patentImposesOn",
+            "displayName": "PatentNumber",
+            "rid": "ri.PublicPatentRecord.patentNumber",
             "status": {
               "type": "active"
             },
@@ -2731,72 +1977,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "personInventorData": {
+          "releaseClockExpiry": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "PersonInventorData",
-            "rid": "ri.PublicPatentRecord.personInventorData",
+            "displayName": "ReleaseClockExpiry",
+            "rid": "ri.PublicPatentRecord.releaseClockExpiry",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseStatus": {
+          "releaseClockStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReleaseClockStart",
+            "rid": "ri.PublicPatentRecord.releaseClockStart",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseStatus",
-            "rid": "ri.PublicPatentRecord.releaseStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicPatentRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourcing": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Sourcing",
-            "rid": "ri.PublicPatentRecord.sourcing",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.PublicPatentRecord.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "termYears": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TermYears",
-            "rid": "ri.PublicPatentRecord.termYears",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "title": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Title",
-            "rid": "ri.PublicPatentRecord.title",
+            "displayName": "UpdatedAt",
+            "rid": "ri.PublicPatentRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2814,42 +2036,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.PublicPatentRecord.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "yearsToExpiry": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "YearsToExpiry",
-            "rid": "ri.PublicPatentRecord.yearsToExpiry",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PublicPatentRecord",
         "status": "ACTIVE",
-        "titleProperty": "title"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ReleaseMapSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HiramekiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2858,27 +2056,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "technologyFields",
-          "cardinality": "MANY",
-          "displayName": "Technology Field",
-          "linkTypeRid": "ri.ReleaseMapSnapshot.snapshot-technology-fields.TechnologyField",
-          "objectTypeApiName": "TechnologyField",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "datasetArtifacts",
-          "cardinality": "MANY",
-          "displayName": "Dataset Artifact Contract",
-          "linkTypeRid": "ri.ReleaseMapSnapshot.snapshot-dataset-artifacts.DatasetArtifactContract",
+          "apiName": "datasetContracts",
+          "cardinality": "ONE",
+          "displayName": "datasetContracts",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DatasetArtifactContract.dataset-contract-included-in-snapshot.ReleaseMapSnapshot",
           "objectTypeApiName": "DatasetArtifactContract",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "charterGates",
-          "cardinality": "MANY",
-          "displayName": "Hirameki Charter Gate",
-          "linkTypeRid": "ri.ReleaseMapSnapshot.snapshot-charter-gates.HiramekiCharterGate",
-          "objectTypeApiName": "HiramekiCharterGate",
           "status": "ACTIVE"
         }
       ],
@@ -2886,7 +2069,7 @@
         "aliases": [],
         "apiName": "ReleaseMapSnapshot",
         "datasources": [],
-        "description": "Observation snapshot of the Hirameki 閃 public-patent release map (exclusivity->commons) over Kotoba EAVT seed, ontology, schema, and manifest artifacts.",
+        "description": "An immutable point-in-time snapshot of the release map, capturing which artifacts and patent records are included in a release.",
         "displayName": "Release Map Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -2894,122 +2077,62 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "snapshotId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorDomain": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActorDomain",
-            "rid": "ri.ReleaseMapSnapshot.actorDomain",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "actorGlyph": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActorGlyph",
-            "rid": "ri.ReleaseMapSnapshot.actorGlyph",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "actorId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActorId",
-            "rid": "ri.ReleaseMapSnapshot.actorId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "corpusWorldEst": {
+          "artifactCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "CorpusWorldEst",
-            "rid": "ri.ReleaseMapSnapshot.corpusWorldEst",
+            "displayName": "ArtifactCount",
+            "rid": "ri.ReleaseMapSnapshot.artifactCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datasetCidv1": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DatasetCidv1",
-            "rid": "ri.ReleaseMapSnapshot.datasetCidv1",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReleaseMapSnapshot.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datasetRevision": {
+          "capturedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DatasetRevision",
-            "rid": "ri.ReleaseMapSnapshot.datasetRevision",
+            "displayName": "CapturedAt",
+            "rid": "ri.ReleaseMapSnapshot.capturedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomCount": {
+          "coverageRatio": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "DatomCount",
-            "rid": "ri.ReleaseMapSnapshot.datomCount",
+            "displayName": "CoverageRatio",
+            "rid": "ri.ReleaseMapSnapshot.coverageRatio",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomsSha256": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DatomsSha256",
-            "rid": "ri.ReleaseMapSnapshot.datomsSha256",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "designAround": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DesignAround",
-            "rid": "ri.ReleaseMapSnapshot.designAround",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.ReleaseMapSnapshot.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.ReleaseMapSnapshot.createdAt",
             "status": {
               "type": "active"
             },
@@ -3028,12 +2151,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "equitySignal": {
+          "entityId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "EquitySignal",
-            "rid": "ri.ReleaseMapSnapshot.equitySignal",
+            "displayName": "EntityId",
+            "rid": "ri.ReleaseMapSnapshot.entityId",
             "status": {
               "type": "active"
             },
@@ -3052,216 +2175,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fieldCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FieldCount",
-            "rid": "ri.ReleaseMapSnapshot.fieldCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ftoOpinion": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "FtoOpinion",
-            "rid": "ri.ReleaseMapSnapshot.ftoOpinion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "infringementVerdict": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "InfringementVerdict",
-            "rid": "ri.ReleaseMapSnapshot.infringementVerdict",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "manifestSha256": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestSha256",
-            "rid": "ri.ReleaseMapSnapshot.manifestSha256",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ReleaseMapSnapshot.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nonMurakumoNarration": {
+          "isFrozen": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "NonMurakumoNarration",
-            "rid": "ri.ReleaseMapSnapshot.nonMurakumoNarration",
+            "displayName": "IsFrozen",
+            "rid": "ri.ReleaseMapSnapshot.isFrozen",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ontologyEdnSha256": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OntologyEdnSha256",
-            "rid": "ri.ReleaseMapSnapshot.ontologyEdnSha256",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReleaseMapSnapshot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "patentCount": {
+          "patentRecordCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PatentCount",
-            "rid": "ri.ReleaseMapSnapshot.patentCount",
+            "displayName": "PatentRecordCount",
+            "rid": "ri.ReleaseMapSnapshot.patentRecordCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "patentImposesOn": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "PatentImposesOn",
-            "rid": "ri.ReleaseMapSnapshot.patentImposesOn",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "personInventorData": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "PersonInventorData",
-            "rid": "ri.ReleaseMapSnapshot.personInventorData",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "refYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RefYear",
-            "rid": "ri.ReleaseMapSnapshot.refYear",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "schemaEdnSha256": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SchemaEdnSha256",
-            "rid": "ri.ReleaseMapSnapshot.schemaEdnSha256",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReleaseMapSnapshot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectionsCovered": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SectionsCovered",
-            "rid": "ri.ReleaseMapSnapshot.sectionsCovered",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sectionsGap": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SectionsGap",
-            "rid": "ri.ReleaseMapSnapshot.sectionsGap",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sectionsTarget": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SectionsTarget",
-            "rid": "ri.ReleaseMapSnapshot.sectionsTarget",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "seedSha256": {
+          "snapshotVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeedSha256",
-            "rid": "ri.ReleaseMapSnapshot.seedSha256",
+            "displayName": "SnapshotVersion",
+            "rid": "ri.ReleaseMapSnapshot.snapshotVersion",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "serverHeldKey": {
+          "updatedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "ServerHeldKey",
-            "rid": "ri.ReleaseMapSnapshot.serverHeldKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "snapshotId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SnapshotId",
-            "rid": "ri.ReleaseMapSnapshot.snapshotId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.ReleaseMapSnapshot.status",
+            "displayName": "UpdatedAt",
+            "rid": "ri.ReleaseMapSnapshot.updatedAt",
             "status": {
               "type": "active"
             },
@@ -3279,30 +2270,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "VerifiedAt",
-            "rid": "ri.ReleaseMapSnapshot.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ReleaseMapSnapshot",
         "status": "ACTIVE",
-        "titleProperty": "actorDomain"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TechnologyField": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "HiramekiGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -3311,29 +2290,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "releaseMapSnapshot",
-          "cardinality": "ONE",
-          "displayName": "Release Map Snapshot",
-          "foreignKeyPropertyApiName": "snapshotId",
-          "linkTypeRid": "ri.ReleaseMapSnapshot.snapshot-technology-fields.TechnologyField",
-          "objectTypeApiName": "ReleaseMapSnapshot",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "cpcSectionAggregate",
-          "cardinality": "ONE",
-          "displayName": "CPC Section Aggregate",
-          "foreignKeyPropertyApiName": "cpcSection",
-          "linkTypeRid": "ri.CpcSectionAggregate.section-technology-fields.TechnologyField",
-          "objectTypeApiName": "CpcSectionAggregate",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "publicPatents",
+          "apiName": "patentRecords",
           "cardinality": "MANY",
-          "displayName": "Public Patent Record",
-          "linkTypeRid": "ri.TechnologyField.field-public-patents.PublicPatentRecord",
+          "displayName": "patentRecords",
+          "linkTypeRid": "ri.TechnologyField.technology-field-has-patent-record.PublicPatentRecord",
           "objectTypeApiName": "PublicPatentRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "datasetContracts",
+          "cardinality": "MANY",
+          "displayName": "datasetContracts",
+          "linkTypeRid": "ri.TechnologyField.technology-field-has-dataset-contract.DatasetArtifactContract",
+          "objectTypeApiName": "DatasetArtifactContract",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "charterGates",
+          "cardinality": "ONE",
+          "displayName": "charterGates",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HiramekiCharterGate.hirameki-charter-gate-governs-field.TechnologyField",
+          "objectTypeApiName": "HiramekiCharterGate",
           "status": "ACTIVE"
         }
       ],
@@ -3341,7 +2319,7 @@
         "aliases": [],
         "apiName": "TechnologyField",
         "datasources": [],
-        "description": "CPC/IPC technology subclass concentration unit carrying org-level assignee exclusivity shares, named-HHI lower bound, release-readiness buffer, and release route (G1-G6).",
+        "description": "A domain-specific technology area that maps to CPC sections and governs which patent records and dataset artifacts are associated.",
         "displayName": "Technology Field",
         "icon": {
           "color": "#2D72D2",
@@ -3349,62 +2327,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "fieldId",
+        "primaryKey": "entityId",
         "properties": {
-          "chokepointRisk": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChokepointRisk",
-            "rid": "ri.TechnologyField.chokepointRisk",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TechnologyField.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cpcSection": {
+          "cpcSectionCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CpcSection",
-            "rid": "ri.TechnologyField.cpcSection",
+            "displayName": "CpcSectionCode",
+            "rid": "ri.TechnologyField.cpcSectionCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cpcSubclass": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CpcSubclass",
-            "rid": "ri.TechnologyField.cpcSubclass",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "designAround": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DesignAround",
-            "rid": "ri.TechnologyField.designAround",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dryRunVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DryRunVerified",
-            "rid": "ri.TechnologyField.dryRunVerified",
+            "displayName": "CreatedAt",
+            "rid": "ri.TechnologyField.createdAt",
             "status": {
               "type": "active"
             },
@@ -3423,36 +2377,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "equitySignal": {
+          "entityId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "EquitySignal",
-            "rid": "ri.TechnologyField.equitySignal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "essentiality": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Essentiality",
-            "rid": "ri.TechnologyField.essentiality",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "exclusivityLoad": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ExclusivityLoad",
-            "rid": "ri.TechnologyField.exclusivityLoad",
+            "displayName": "EntityId",
+            "rid": "ri.TechnologyField.entityId",
             "status": {
               "type": "active"
             },
@@ -3471,228 +2401,108 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expiredShare": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ExpiredShare",
-            "rid": "ri.TechnologyField.expiredShare",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "expiringSoonShare": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ExpiringSoonShare",
-            "rid": "ri.TechnologyField.expiringSoonShare",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fieldId": {
+          "fieldName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FieldId",
-            "rid": "ri.TechnologyField.fieldId",
+            "displayName": "FieldName",
+            "rid": "ri.TechnologyField.fieldName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ftoOpinion": {
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.TechnologyField.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "FtoOpinion",
-            "rid": "ri.TechnologyField.ftoOpinion",
+            "displayName": "IsActive",
+            "rid": "ri.TechnologyField.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "infringementVerdict": {
+          "lastObservedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "InfringementVerdict",
-            "rid": "ri.TechnologyField.infringementVerdict",
+            "displayName": "LastObservedAt",
+            "rid": "ri.TechnologyField.lastObservedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "name": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Name",
-            "rid": "ri.TechnologyField.name",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "namedHhi": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "NamedHhi",
-            "rid": "ri.TechnologyField.namedHhi",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "note": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Note",
-            "rid": "ri.TechnologyField.note",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "openLicenseShare": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "OpenLicenseShare",
-            "rid": "ri.TechnologyField.openLicenseShare",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "patentsEst": {
+          "observationCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PatentsEst",
-            "rid": "ri.TechnologyField.patentsEst",
+            "displayName": "ObservationCount",
+            "rid": "ri.TechnologyField.observationCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "personInventorTargeted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "PersonInventorTargeted",
-            "rid": "ri.TechnologyField.personInventorTargeted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "refYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RefYear",
-            "rid": "ri.TechnologyField.refYear",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releaseReadiness": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ReleaseReadiness",
-            "rid": "ri.TechnologyField.releaseReadiness",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "route": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Route",
-            "rid": "ri.TechnologyField.route",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TechnologyField.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SnapshotId",
-            "rid": "ri.TechnologyField.snapshotId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TechnologyField.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourcing": {
+          "routeKind": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Sourcing",
-            "rid": "ri.TechnologyField.sourcing",
+            "displayName": "RouteKind",
+            "rid": "ri.TechnologyField.routeKind",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "updatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Status",
-            "rid": "ri.TechnologyField.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "topAssignee": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TopAssignee",
-            "rid": "ri.TechnologyField.topAssignee",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "topAssigneeShare": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TopAssigneeShare",
-            "rid": "ri.TechnologyField.topAssigneeShare",
+            "displayName": "UpdatedAt",
+            "rid": "ri.TechnologyField.updatedAt",
             "status": {
               "type": "active"
             },
@@ -3710,13 +2520,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verifiedAt": {
+          }
+        },
+        "rid": "ri.TechnologyField",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hiramekiEtzGovernanceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hiramekiEtzGovernanceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hirameki-etz-governance-to-repository-anchor.HiramekiCharterGate",
+          "objectTypeApiName": "HiramekiCharterGate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "VerifiedAt",
-            "rid": "ri.TechnologyField.verifiedAt",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -3724,59 +2591,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.TechnologyField",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "name"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hiramekiEtzGovernanceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hiramekiEtzGovernanceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hirameki-etz-governance-to-canonical-parent.HiramekiCharterGate",
+          "objectTypeApiName": "HiramekiCharterGate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
-    "apiName": "app-itonami-hirameki-etz",
-    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-hirameki-etz (Hirameki 閃): world public-patent KG-mirror release map, CPC section aggregates, technology field exclusivity concentration & release-readiness routing, patent release-clock observations, G9 pinned dataset artifact contracts, G1-G9 charter gates, and gate receipts under ADR-2606212200, ADR-2608130100, and ADR-0093.",
-    "displayName": "Itonami Hirameki (etz) Ontology",
-    "rid": "ri.ontology.itonami.ontology.app-itonami-hirameki-etz"
+    "apiName": "cloudItonamiAppItonamiHiramekiEtz",
+    "description": "Governance ontology for the Hirameki 閃 (flash) technology-transfer pipeline, tracking charter gates, patent records, field observations, and release maps across edge-tier execution planes.",
+    "displayName": "Hirameki 閃 ETZ Governance Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hirameki-etz-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "status": {
-      "apiName": "status",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance status.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.status",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

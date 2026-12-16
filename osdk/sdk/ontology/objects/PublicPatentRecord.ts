@@ -17,54 +17,40 @@ import type {
 
 export namespace PublicPatentRecord {
   export type PropertyKeys =
-    | 'assignee'
-    | 'designAround'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'essentiality'
+    | 'entityId'
     | 'executionMode'
-    | 'fieldId'
-    | 'filingYear'
-    | 'grantYear'
+    | 'governanceStatus'
     | 'jurisdiction'
-    | 'note'
-    | 'openLicense'
-    | 'patentId'
-    | 'patentImposesOn'
+    | 'ontologyVerificationState'
+    | 'openLicenseKind'
+    | 'patentNumber'
     | 'patentStatus'
-    | 'personInventorData'
-    | 'releaseStatus'
-    | 'sourcing'
-    | 'status'
-    | 'termYears'
-    | 'title'
-    | 'validationDigest'
-    | 'verifiedAt'
-    | 'yearsToExpiry';
+    | 'releaseClockExpiry'
+    | 'releaseClockStart'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly technologyField: $SingleLinkAccessor<TechnologyField>;
+    readonly technologyFields: $SingleLinkAccessor<TechnologyField>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Assignee'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignee: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DesignAround'
+     *   display name: 'CreatedAt'
      */
-    readonly designAround: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +60,9 @@ export namespace PublicPatentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Essentiality'
+     *   display name: 'EntityId'
      */
-    readonly essentiality: $PropType['double'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,21 +72,9 @@ export namespace PublicPatentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FieldId'
+     *   display name: 'GovernanceStatus'
      */
-    readonly fieldId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FilingYear'
-     */
-    readonly filingYear: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GrantYear'
-     */
-    readonly grantYear: $PropType['integer'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,27 +84,21 @@ export namespace PublicPatentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Note'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly note: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenLicense'
+     *   display name: 'OpenLicenseKind'
      */
-    readonly openLicense: $PropType['string'] | undefined;
+    readonly openLicenseKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatentId'
+     *   display name: 'PatentNumber'
      */
-    readonly patentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'PatentImposesOn'
-     */
-    readonly patentImposesOn: $PropType['boolean'] | undefined;
+    readonly patentNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -140,57 +108,33 @@ export namespace PublicPatentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PersonInventorData'
+     *   display name: 'ReleaseClockExpiry'
      */
-    readonly personInventorData: $PropType['boolean'] | undefined;
+    readonly releaseClockExpiry: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseStatus'
+     *   display name: 'ReleaseClockStart'
      */
-    readonly releaseStatus: $PropType['string'] | undefined;
+    readonly releaseClockStart: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sourcing'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourcing: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TermYears'
-     */
-    readonly termYears: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Title'
-     */
-    readonly title: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YearsToExpiry'
-     */
-    readonly yearsToExpiry: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -212,16 +156,16 @@ export interface PublicPatentRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PublicPatentRecord';
-  primaryKeyApiName: 'patentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PublicPatentRecord.ObjectSet;
     props: PublicPatentRecord.Props;
     linksType: PublicPatentRecord.Links;
     strictProps: PublicPatentRecord.StrictProps;
-    requiredProps: 'patentId';
+    requiredProps: 'entityId';
     apiName: 'PublicPatentRecord';
-    description: 'Exemplar public patent record (the gated OBJECT, never an imposing holder per G2) carrying disclosed office status and statutory release-clock readout (G3/G4/G6).';
+    description: 'A patent filing or grant record tracked through the Hirameki release pipeline, with jurisdiction and status metadata.';
     displayName: 'Public Patent Record';
     icon: {
       type: 'blueprint';
@@ -230,36 +174,30 @@ export interface PublicPatentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      technologyField: $ObjectMetadata.Link<TechnologyField, false>;
+      technologyFields: $ObjectMetadata.Link<TechnologyField, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'patentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Assignee'
+       *   display name: 'CanonicalTargetId'
        */
-      assignee: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DesignAround'
+       *   display name: 'CreatedAt'
        */
-      designAround: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -269,9 +207,9 @@ export interface PublicPatentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Essentiality'
+       *   display name: 'EntityId'
        */
-      essentiality: $PropertyDef<'double', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -281,21 +219,9 @@ export interface PublicPatentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FieldId'
+       *   display name: 'GovernanceStatus'
        */
-      fieldId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FilingYear'
-       */
-      filingYear: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GrantYear'
-       */
-      grantYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -305,27 +231,21 @@ export interface PublicPatentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Note'
+       *   display name: 'OntologyVerificationState'
        */
-      note: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenLicense'
+       *   display name: 'OpenLicenseKind'
        */
-      openLicense: $PropertyDef<'string', 'nullable', 'single'>;
+      openLicenseKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatentId'
+       *   display name: 'PatentNumber'
        */
-      patentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PatentImposesOn'
-       */
-      patentImposesOn: $PropertyDef<'boolean', 'nullable', 'single'>;
+      patentNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -335,61 +255,37 @@ export interface PublicPatentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PersonInventorData'
+       *   display name: 'ReleaseClockExpiry'
        */
-      personInventorData: $PropertyDef<'boolean', 'nullable', 'single'>;
+      releaseClockExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseStatus'
+       *   display name: 'ReleaseClockStart'
        */
-      releaseStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      releaseClockStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sourcing'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourcing: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TermYears'
-       */
-      termYears: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Title'
-       */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YearsToExpiry'
-       */
-      yearsToExpiry: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.PublicPatentRecord';
     status: 'ACTIVE';
-    titleProperty: 'title';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -399,7 +295,7 @@ export const PublicPatentRecord = {
   type: 'object',
   apiName: 'PublicPatentRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'patentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PublicPatentRecord',

@@ -17,24 +17,21 @@ import type {
 
 export namespace HiramekiGateReceipt {
   export type PropertyKeys =
-    | 'allNineGatesPassed'
-    | 'datasetContractVerified'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'chokepointRiskLevel'
+    | 'createdAt'
+    | 'decisionRationale'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'executionPlane'
-    | 'gateId'
-    | 'ontologyEdnSha256'
-    | 'receiptId'
-    | 'reviewedProvidersOnly'
-    | 'sdkSha256'
-    | 'sdkTreeSha256'
-    | 'seedSha256'
-    | 'snapshotId'
-    | 'status'
-    | 'unrepresentableVerified'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'governanceStatus'
+    | 'isFinal'
+    | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'receiptDigest'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
     readonly charterGate: $SingleLinkAccessor<HiramekiCharterGate>;
@@ -44,21 +41,27 @@ export namespace HiramekiGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'AllNineGatesPassed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allNineGatesPassed: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DatasetContractVerified'
+     *   display name: 'ChokepointRiskLevel'
      */
-    readonly datasetContractVerified: $PropType['boolean'] | undefined;
+    readonly chokepointRiskLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecisionRationale'
+     */
+    readonly decisionRationale: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,87 +71,63 @@ export namespace HiramekiGateReceipt {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'GovernanceStatus'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'IsFinal'
      */
-    readonly gateId: $PropType['string'] | undefined;
+    readonly isFinal: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OntologyEdnSha256'
+     *   display name: 'IssuedAt'
      */
-    readonly ontologyEdnSha256: $PropType['string'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly receiptId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedProvidersOnly'
+     *   display name: 'ReceiptDigest'
      */
-    readonly reviewedProvidersOnly: $PropType['boolean'] | undefined;
+    readonly receiptDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SdkSha256'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sdkSha256: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SdkTreeSha256'
+     *   display name: 'UpdatedAt'
      */
-    readonly sdkTreeSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SeedSha256'
-     */
-    readonly seedSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotId'
-     */
-    readonly snapshotId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnrepresentableVerified'
-     */
-    readonly unrepresentableVerified: $PropType['boolean'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -170,16 +149,16 @@ export interface HiramekiGateReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HiramekiGateReceipt';
-  primaryKeyApiName: 'receiptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HiramekiGateReceipt.ObjectSet;
     props: HiramekiGateReceipt.Props;
     linksType: HiramekiGateReceipt.Links;
     strictProps: HiramekiGateReceipt.StrictProps;
-    requiredProps: 'receiptId';
+    requiredProps: 'entityId';
     apiName: 'HiramekiGateReceipt';
-    description: 'Auditable receipt recording G1-G9 charter compliance, unrepresentable predicate verification, G9 dataset contract checks, Green-Cross posture, and deterministic SHA-256 digests.';
+    description: 'An immutable receipt recording the outcome of a charter gate evaluation, including chokepoint risk assessment.';
     displayName: 'Hirameki Gate Receipt';
     icon: {
       type: 'blueprint';
@@ -188,36 +167,42 @@ export interface HiramekiGateReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       charterGate: $ObjectMetadata.Link<HiramekiCharterGate, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllNineGatesPassed'
+       *   display name: 'CanonicalTargetId'
        */
-      allNineGatesPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DatasetContractVerified'
+       *   display name: 'ChokepointRiskLevel'
        */
-      datasetContractVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      chokepointRiskLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CreatedAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecisionRationale'
+       */
+      decisionRationale: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,91 +212,67 @@ export interface HiramekiGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'GovernanceStatus'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'IsFinal'
        */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
+      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OntologyEdnSha256'
+       *   display name: 'IssuedAt'
        */
-      ontologyEdnSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'OntologyVerificationState'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedProvidersOnly'
+       *   display name: 'ReceiptDigest'
        */
-      reviewedProvidersOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SdkSha256'
+       *   display name: 'RepositoryAnchorId'
        */
-      sdkSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SdkTreeSha256'
+       *   display name: 'UpdatedAt'
        */
-      sdkTreeSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SeedSha256'
-       */
-      seedSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotId'
-       */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnrepresentableVerified'
-       */
-      unrepresentableVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.HiramekiGateReceipt';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -321,7 +282,7 @@ export const HiramekiGateReceipt = {
   type: 'object',
   apiName: 'HiramekiGateReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HiramekiGateReceipt',

@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { TechnologyField } from './TechnologyField.js';
 import type { ReleaseMapSnapshot } from './ReleaseMapSnapshot.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,57 +18,53 @@ import type {
 
 export namespace DatasetArtifactContract {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'bytes'
-    | 'cidv1'
-    | 'contentAddressed'
-    | 'dryRunVerified'
+    | 'artifactName'
+    | 'canonicalTargetId'
+    | 'contractDigest'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fileName'
-    | 'repository'
-    | 'revision'
-    | 'snapshotId'
-    | 'status'
-    | 'substrate'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'governanceStatus'
+    | 'isEnforceable'
+    | 'ontologyVerificationState'
+    | 'operationStatus'
+    | 'releaseStatus'
+    | 'repositoryAnchorId'
+    | 'signedAt'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly releaseMapSnapshot: $SingleLinkAccessor<ReleaseMapSnapshot>;
+    readonly snapshots: ReleaseMapSnapshot.ObjectSet;
+    readonly technologyFields: $SingleLinkAccessor<TechnologyField>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'ArtifactName'
      */
-    readonly artifactId: $PropType['string'];
+    readonly artifactName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Bytes'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bytes: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Cidv1'
+     *   display name: 'ContractDigest'
      */
-    readonly cidv1: $PropType['string'] | undefined;
+    readonly contractDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContentAddressed'
+     *   display name: 'CreatedAt'
      */
-    readonly contentAddressed: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,57 +74,69 @@ export namespace DatasetArtifactContract {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FileName'
+     *   display name: 'GovernanceStatus'
      */
-    readonly fileName: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Repository'
+     *   display name: 'IsEnforceable'
      */
-    readonly repository: $PropType['string'] | undefined;
+    readonly isEnforceable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Revision'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly revision: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'OperationStatus'
      */
-    readonly snapshotId: $PropType['string'] | undefined;
+    readonly operationStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'ReleaseStatus'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly releaseStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Substrate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly substrate: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignedAt'
+     */
+    readonly signedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -149,16 +158,16 @@ export interface DatasetArtifactContract extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DatasetArtifactContract';
-  primaryKeyApiName: 'artifactId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DatasetArtifactContract.ObjectSet;
     props: DatasetArtifactContract.Props;
     linksType: DatasetArtifactContract.Links;
     strictProps: DatasetArtifactContract.StrictProps;
-    requiredProps: 'artifactId';
+    requiredProps: 'entityId';
     apiName: 'DatasetArtifactContract';
-    description: 'Pinned com-itonami-hirameki-patents repository artifact contract carrying revision and CIDv1 raw/sha2-256 content-addressing metadata (G9).';
+    description: 'A contract governing the lifecycle of a dataset artifact, including its sourcing, licensing, and governance status.';
     displayName: 'Dataset Artifact Contract';
     icon: {
       type: 'blueprint';
@@ -167,48 +176,43 @@ export interface DatasetArtifactContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      releaseMapSnapshot: $ObjectMetadata.Link<ReleaseMapSnapshot, false>;
+      snapshots: $ObjectMetadata.Link<ReleaseMapSnapshot, true>;
+      technologyFields: $ObjectMetadata.Link<TechnologyField, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'artifactId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'ArtifactName'
        */
-      artifactId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Bytes'
+       *   display name: 'CanonicalTargetId'
        */
-      bytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Cidv1'
+       *   display name: 'ContractDigest'
        */
-      cidv1: $PropertyDef<'string', 'nullable', 'single'>;
+      contractDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContentAddressed'
+       *   display name: 'CreatedAt'
        */
-      contentAddressed: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,61 +222,73 @@ export interface DatasetArtifactContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FileName'
+       *   display name: 'GovernanceStatus'
        */
-      fileName: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Repository'
+       *   display name: 'IsEnforceable'
        */
-      repository: $PropertyDef<'string', 'nullable', 'single'>;
+      isEnforceable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Revision'
+       *   display name: 'OntologyVerificationState'
        */
-      revision: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'OperationStatus'
        */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      operationStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'ReleaseStatus'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      releaseStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Substrate'
+       *   display name: 'RepositoryAnchorId'
        */
-      substrate: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignedAt'
+       */
+      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.DatasetArtifactContract';
     status: 'ACTIVE';
-    titleProperty: 'fileName';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -282,7 +298,7 @@ export const DatasetArtifactContract = {
   type: 'object',
   apiName: 'DatasetArtifactContract',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'artifactId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DatasetArtifactContract',
