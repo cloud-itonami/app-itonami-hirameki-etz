@@ -1,24 +1,13 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  CHOKEPOINT_RISKS,
-  CPC_SECTIONS,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  HIRAMEKI_CHARTER_GATES,
-  OPEN_LICENSE_KINDS,
-  OPERATION_STATUSES,
-  PATENT_JURISDICTIONS,
-  PATENT_STATUSES,
-  RELEASE_STATUSES,
-  ROUTE_KINDS,
-  SOURCING_MODES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
@@ -34,600 +23,525 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredDbl = () => ({ customParameterType: "double" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const sptStatus = defineSharedPropertyType({
-  apiName: "status",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
-});
-
-export const hiramekiGovernedArtifact = defineInterface({
-  apiName: "HiramekiGovernedArtifact",
-  displayName: "Hirameki Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-hirameki-etz (Hirameki 閃) objects governed under charter gates G1-G9 (ADR-2606212200), Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    status: sptStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: hiramekiGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "status", mapsTo: "status" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/7: ReleaseMapSnapshot
-export const releaseMapSnapshot = defineObject({
-  apiName: "ReleaseMapSnapshot",
-  displayName: "Release Map Snapshot",
-  pluralDisplayName: "Release Map Snapshots",
-  description:
-    "Observation snapshot of the Hirameki 閃 public-patent release map (exclusivity->commons) over Kotoba EAVT seed, ontology, schema, and manifest artifacts.",
-  primaryKeyPropertyApiName: "snapshotId",
-  titlePropertyApiName: "actorDomain",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    snapshotId: str(),
-    actorId: str(),
-    actorGlyph: str(),
-    actorDomain: str(),
-    refYear: int(),
-    fieldCount: int(),
-    patentCount: int(),
-    sectionsCovered: int(),
-    sectionsTarget: int(),
-    sectionsGap: int(),
-    corpusWorldEst: int(),
-    datasetRevision: str(),
-    datasetCidv1: str(),
-    datomCount: int(),
-    datomsSha256: str(),
-    seedSha256: str(),
-    ontologyEdnSha256: str(),
-    schemaEdnSha256: str(),
-    manifestSha256: str(),
-    infringementVerdict: bool(),
-    ftoOpinion: bool(),
-    equitySignal: bool(),
-    patentImposesOn: bool(),
-    designAround: bool(),
-    personInventorData: bool(),
-    serverHeldKey: bool(),
-    nonMurakumoNarration: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 2/7: CpcSectionAggregate
-export const cpcSectionAggregate = defineObject({
-  apiName: "CpcSectionAggregate",
-  displayName: "CPC Section Aggregate",
-  pluralDisplayName: "CPC Section Aggregates",
-  description:
-    "Derived aggregate over a CPC section (A..H, Y) recording field count, mean exclusivity load, and release-routed field count.",
-  primaryKeyPropertyApiName: "sectionId",
-  titlePropertyApiName: "sectionName",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    sectionId: str(),
-    snapshotId: str(),
-    sectionName: str(),
-    fieldCount: int(),
-    meanExclusivityLoad: dbl(),
-    releaseRoutedCount: int(),
-    isCovered: bool(),
-    refYear: int(),
-    sourcing: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 3/7: TechnologyField
-export const technologyField = defineObject({
-  apiName: "TechnologyField",
-  displayName: "Technology Field",
-  pluralDisplayName: "Technology Fields",
-  description:
-    "CPC/IPC technology subclass concentration unit carrying org-level assignee exclusivity shares, named-HHI lower bound, release-readiness buffer, and release route (G1-G6).",
-  primaryKeyPropertyApiName: "fieldId",
-  titlePropertyApiName: "name",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    fieldId: str(),
-    snapshotId: str(),
-    name: str(),
-    cpcSection: str(),
-    cpcSubclass: str(),
-    patentsEst: int(),
-    topAssignee: str(),
-    topAssigneeShare: int(),
-    namedHhi: dbl(),
-    chokepointRisk: str(),
-    essentiality: dbl(),
-    expiredShare: dbl(),
-    expiringSoonShare: dbl(),
-    openLicenseShare: dbl(),
-    exclusivityLoad: dbl(),
-    releaseReadiness: dbl(),
-    route: str(),
-    refYear: int(),
-    sourcing: str(),
-    note: str(),
-    infringementVerdict: bool(),
-    ftoOpinion: bool(),
-    equitySignal: bool(),
-    designAround: bool(),
-    personInventorTargeted: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 4/7: PublicPatentRecord
-export const publicPatentRecord = defineObject({
-  apiName: "PublicPatentRecord",
-  displayName: "Public Patent Record",
-  pluralDisplayName: "Public Patent Records",
-  description:
-    "Exemplar public patent record (the gated OBJECT, never an imposing holder per G2) carrying disclosed office status and statutory release-clock readout (G3/G4/G6).",
-  primaryKeyPropertyApiName: "patentId",
-  titlePropertyApiName: "title",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    patentId: str(),
-    title: str(),
-    jurisdiction: str(),
-    fieldId: str(),
-    assignee: str(),
-    filingYear: int(),
-    grantYear: int(),
-    termYears: int(),
-    patentStatus: str(),
-    openLicense: str(),
-    essentiality: dbl(),
-    yearsToExpiry: int(),
-    releaseStatus: str(),
-    sourcing: str(),
-    note: str(),
-    patentImposesOn: bool(),
-    designAround: bool(),
-    personInventorData: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 5/7: DatasetArtifactContract
-export const datasetArtifactContract = defineObject({
-  apiName: "DatasetArtifactContract",
-  displayName: "Dataset Artifact Contract",
-  pluralDisplayName: "Dataset Artifact Contracts",
-  description:
-    "Pinned com-itonami-hirameki-patents repository artifact contract carrying revision and CIDv1 raw/sha2-256 content-addressing metadata (G9).",
-  primaryKeyPropertyApiName: "artifactId",
-  titlePropertyApiName: "fileName",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    artifactId: str(),
-    snapshotId: str(),
-    repository: str(),
-    revision: str(),
-    substrate: str(),
-    fileName: str(),
-    bytes: int(),
-    cidv1: str(),
-    contentAddressed: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 6/7: HiramekiCharterGate
-export const hiramekiCharterGate = defineObject({
+export const objHiramekiCharterGate = defineObject({
   apiName: "HiramekiCharterGate",
   displayName: "Hirameki Charter Gate",
   pluralDisplayName: "Hirameki Charter Gates",
-  description:
-    "Structural charter gate evaluation (G1-G9 from manifest.edn / ADR-2606212200) enforcing unrepresentable predicates, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
+  description: "A governance checkpoint that validates whether a technology field may proceed from VALIDATE_ONLY to VALIDATE_AND_EXECUTE under ADR-2606212200.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    snapshotId: str(),
-    actorId: str(),
-    actorGlyph: str(),
-    adrId: str(),
-    gateCode: str(),
+    entityId: str(),
     gateName: str(),
-    ruleSummary: str(),
-    unrepresentableEnforced: bool(),
-    reviewedProvidersOnly: bool(),
-    passed: bool(),
-    greenCrossAdr: str(),
-    credentialCardsAdr: str(),
-    appIdentifier: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    gateStatus: str(),
+    executionPlane: str(),
+    admittedAt: ts(),
+    isBlocking: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 7/7: HiramekiGateReceipt
-export const hiramekiGateReceipt = defineObject({
+export const objPublicPatentRecord = defineObject({
+  apiName: "PublicPatentRecord",
+  displayName: "Public Patent Record",
+  pluralDisplayName: "Public Patent Records",
+  description: "A patent filing or grant record tracked through the Hirameki release pipeline, with jurisdiction and status metadata.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    patentNumber: str(),
+    jurisdiction: str(),
+    patentStatus: str(),
+    releaseClockStart: ts(),
+    releaseClockExpiry: ts(),
+    openLicenseKind: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTechnologyField = defineObject({
+  apiName: "TechnologyField",
+  displayName: "Technology Field",
+  pluralDisplayName: "Technology Fields",
+  description: "A domain-specific technology area that maps to CPC sections and governs which patent records and dataset artifacts are associated.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    fieldName: str(),
+    cpcSectionCode: str(),
+    routeKind: str(),
+    observationCount: int(),
+    lastObservedAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDatasetArtifactContract = defineObject({
+  apiName: "DatasetArtifactContract",
+  displayName: "Dataset Artifact Contract",
+  pluralDisplayName: "Dataset Artifact Contracts",
+  description: "A contract governing the lifecycle of a dataset artifact, including its sourcing, licensing, and governance status.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    artifactName: str(),
+    operationStatus: str(),
+    releaseStatus: str(),
+    contractDigest: str(),
+    signedAt: ts(),
+    isEnforceable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objReleaseMapSnapshot = defineObject({
+  apiName: "ReleaseMapSnapshot",
+  displayName: "Release Map Snapshot",
+  pluralDisplayName: "Release Map Snapshots",
+  description: "An immutable point-in-time snapshot of the release map, capturing which artifacts and patent records are included in a release.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    snapshotVersion: str(),
+    artifactCount: int(),
+    patentRecordCount: int(),
+    capturedAt: ts(),
+    isFrozen: bool(),
+    coverageRatio: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objHiramekiGateReceipt = defineObject({
   apiName: "HiramekiGateReceipt",
   displayName: "Hirameki Gate Receipt",
   pluralDisplayName: "Hirameki Gate Receipts",
-  description:
-    "Auditable receipt recording G1-G9 charter compliance, unrepresentable predicate verification, G9 dataset contract checks, Green-Cross posture, and deterministic SHA-256 digests.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "gateId",
+  description: "An immutable receipt recording the outcome of a charter gate evaluation, including chokepoint risk assessment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    gateId: str(),
-    snapshotId: str(),
-    executionPlane: str(),
-    allNineGatesPassed: bool(),
-    unrepresentableVerified: bool(),
-    datasetContractVerified: bool(),
-    reviewedProvidersOnly: bool(),
-    seedSha256: str(),
-    ontologyEdnSha256: str(),
-    sdkTreeSha256: str(),
-    sdkSha256: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    entityId: str(),
+    receiptDigest: str(),
+    chokepointRiskLevel: str(),
+    decisionRationale: str(),
+    issuedAt: ts(),
+    isFinal: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6 LinkTypes across all 7 ObjectTypes
-export const snapshotTechnologyFieldsLink = defineLink({
-  apiName: "snapshot-technology-fields",
+export const linkTechnologyFieldHasPatentRecord = defineLink({
+  apiName: "technologyFieldHasPatentRecord",
   one: {
-    object: releaseMapSnapshot,
+    object: objTechnologyField,
+    metadata: {
+      apiName: "patentRecords",
+      displayName: "patentRecords",
+      pluralDisplayName: "patentRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPublicPatentRecord,
     metadata: {
       apiName: "technologyFields",
-      displayName: "Technology Field",
-      pluralDisplayName: "Technology Fields",
+      displayName: "technologyFields",
+      pluralDisplayName: "technologyFields",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTechnologyFieldHasDatasetContract = defineLink({
+  apiName: "technologyFieldHasDatasetContract",
+  one: {
+    object: objTechnologyField,
+    metadata: {
+      apiName: "datasetContracts",
+      displayName: "datasetContracts",
+      pluralDisplayName: "datasetContracts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: technologyField,
-    metadata: {
-      apiName: "releaseMapSnapshot",
-      displayName: "Release Map Snapshot",
-      pluralDisplayName: "Release Map Snapshots",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "snapshotId",
-});
-
-export const sectionTechnologyFieldsLink = defineLink({
-  apiName: "section-technology-fields",
-  one: {
-    object: cpcSectionAggregate,
+    object: objDatasetArtifactContract,
     metadata: {
       apiName: "technologyFields",
-      displayName: "Technology Field",
-      pluralDisplayName: "Technology Fields",
+      displayName: "technologyFields",
+      pluralDisplayName: "technologyFields",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: technologyField,
-    metadata: {
-      apiName: "cpcSectionAggregate",
-      displayName: "CPC Section Aggregate",
-      pluralDisplayName: "CPC Section Aggregates",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "cpcSection",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const fieldPublicPatentsLink = defineLink({
-  apiName: "field-public-patents",
+export const linkHiramekiCharterGateProducedReceipt = defineLink({
+  apiName: "hiramekiCharterGateProducedReceipt",
   one: {
-    object: technologyField,
-    metadata: {
-      apiName: "publicPatents",
-      displayName: "Public Patent Record",
-      pluralDisplayName: "Public Patent Records",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: publicPatentRecord,
-    metadata: {
-      apiName: "technologyField",
-      displayName: "Technology Field",
-      pluralDisplayName: "Technology Fields",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "fieldId",
-});
-
-export const snapshotDatasetArtifactsLink = defineLink({
-  apiName: "snapshot-dataset-artifacts",
-  one: {
-    object: releaseMapSnapshot,
-    metadata: {
-      apiName: "datasetArtifacts",
-      displayName: "Dataset Artifact Contract",
-      pluralDisplayName: "Dataset Artifact Contracts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: datasetArtifactContract,
-    metadata: {
-      apiName: "releaseMapSnapshot",
-      displayName: "Release Map Snapshot",
-      pluralDisplayName: "Release Map Snapshots",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "snapshotId",
-});
-
-export const snapshotCharterGatesLink = defineLink({
-  apiName: "snapshot-charter-gates",
-  one: {
-    object: releaseMapSnapshot,
-    metadata: {
-      apiName: "charterGates",
-      displayName: "Hirameki Charter Gate",
-      pluralDisplayName: "Hirameki Charter Gates",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: hiramekiCharterGate,
-    metadata: {
-      apiName: "releaseMapSnapshot",
-      displayName: "Release Map Snapshot",
-      pluralDisplayName: "Release Map Snapshots",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "snapshotId",
-});
-
-export const gateReceiptsLink = defineLink({
-  apiName: "gate-receipts",
-  one: {
-    object: hiramekiCharterGate,
+    object: objHiramekiCharterGate,
     metadata: {
       apiName: "gateReceipts",
-      displayName: "Hirameki Gate Receipt",
-      pluralDisplayName: "Hirameki Gate Receipts",
+      displayName: "gateReceipts",
+      pluralDisplayName: "gateReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: hiramekiGateReceipt,
+    object: objHiramekiGateReceipt,
     metadata: {
       apiName: "charterGate",
-      displayName: "Hirameki Charter Gate",
-      pluralDisplayName: "Hirameki Charter Gates",
+      displayName: "charterGate",
+      pluralDisplayName: "charterGate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "entityId",
 });
 
-// 4 ActionTypes (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE)
-export const recordFieldObservation = defineCreateObjectAction({
-  objectType: technologyField,
-  apiName: "record-field-observation",
-  displayName: "RecordFieldObservation",
-  description:
-    "Record an observed CPC technology field concentration and release-readiness route while enforcing G1/G3/G4/G6 fail-closed charter gates.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    fieldId: requiredStr(),
-    snapshotId: requiredStr(),
-    name: requiredStr(),
-    cpcSection: requiredChoice(CPC_SECTIONS),
-    cpcSubclass: requiredStr(),
-    patentsEst: requiredInt(),
-    topAssignee: requiredStr(),
-    topAssigneeShare: requiredInt(),
-    namedHhi: requiredDbl(),
-    chokepointRisk: requiredChoice(CHOKEPOINT_RISKS),
-    essentiality: requiredDbl(),
-    expiredShare: requiredDbl(),
-    expiringSoonShare: requiredDbl(),
-    openLicenseShare: requiredDbl(),
-    exclusivityLoad: requiredDbl(),
-    releaseReadiness: requiredDbl(),
-    route: requiredChoice(ROUTE_KINDS),
-    refYear: requiredInt(),
-    sourcing: requiredChoice(SOURCING_MODES),
-    note: requiredStr(),
-    infringementVerdict: requiredBool(),
-    ftoOpinion: requiredBool(),
-    equitySignal: requiredBool(),
-    designAround: requiredBool(),
-    personInventorTargeted: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+export const linkDatasetContractIncludedInSnapshot = defineLink({
+  apiName: "datasetContractIncludedInSnapshot",
+  one: {
+    object: objDatasetArtifactContract,
+    metadata: {
+      apiName: "snapshots",
+      displayName: "snapshots",
+      pluralDisplayName: "snapshots",
+      visibility: "NORMAL",
+    },
   },
-});
-
-export const recordPatentReleaseClock = defineCreateObjectAction({
-  objectType: publicPatentRecord,
-  apiName: "record-patent-release-clock",
-  displayName: "RecordPatentReleaseClock",
-  description:
-    "Record an exemplar public patent release-clock observation (the gated object, never an imposing holder per G2; no design-around per G4; no person inventor per G6).",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    patentId: requiredStr(),
-    title: requiredStr(),
-    jurisdiction: requiredChoice(PATENT_JURISDICTIONS),
-    fieldId: requiredStr(),
-    assignee: requiredStr(),
-    filingYear: requiredInt(),
-    grantYear: requiredInt(),
-    termYears: requiredInt(),
-    patentStatus: requiredChoice(PATENT_STATUSES),
-    openLicense: requiredChoice(OPEN_LICENSE_KINDS),
-    essentiality: requiredDbl(),
-    yearsToExpiry: requiredInt(),
-    releaseStatus: requiredChoice(RELEASE_STATUSES),
-    sourcing: requiredChoice(SOURCING_MODES),
-    note: requiredStr(),
-    patentImposesOn: requiredBool(),
-    designAround: requiredBool(),
-    personInventorData: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+  toMany: {
+    object: objReleaseMapSnapshot,
+    metadata: {
+      apiName: "datasetContracts",
+      displayName: "datasetContracts",
+      pluralDisplayName: "datasetContracts",
+      visibility: "NORMAL",
+    },
   },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const evaluateHiramekiCharterGate = defineCreateObjectAction({
-  objectType: hiramekiCharterGate,
+export const linkHiramekiCharterGateGovernsField = defineLink({
+  apiName: "hiramekiCharterGateGovernsField",
+  one: {
+    object: objHiramekiCharterGate,
+    metadata: {
+      apiName: "governedFields",
+      displayName: "governedFields",
+      pluralDisplayName: "governedFields",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTechnologyField,
+    metadata: {
+      apiName: "charterGates",
+      displayName: "charterGates",
+      pluralDisplayName: "charterGates",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hiramekiEtzGovernanceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hiramekiEtzGovernanceGovernedRecords",
+      displayName: "hiramekiEtzGovernanceGovernedRecords",
+      pluralDisplayName: "hiramekiEtzGovernanceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHiramekiCharterGate,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "hiramekiEtzGovernanceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hiramekiEtzGovernanceDomainItems",
+      displayName: "hiramekiEtzGovernanceDomainItems",
+      pluralDisplayName: "hiramekiEtzGovernanceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHiramekiCharterGate,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionEvaluateHiramekiCharterGate = defineCreateObjectAction({
+  objectType: objHiramekiCharterGate,
   apiName: "evaluate-hirameki-charter-gate",
-  displayName: "EvaluateHiramekiCharterGate",
-  description:
-    "Evaluate and record a HiramekiCharterGate enforcing G1-G9 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.",
-  primaryKeyOption: "userInput",
+  displayName: "Evaluate Hirameki Charter Gate",
+  description: "Evaluates whether a charter gate should transition from PENDING to APPROVED or REJECTED based on chokepoint risk and validation digest consistency.",
+  status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    snapshotId: requiredStr(),
-    actorId: requiredStr(),
-    actorGlyph: requiredStr(),
-    adrId: requiredStr(),
-    gateCode: requiredChoice(HIRAMEKI_CHARTER_GATES),
-    gateName: requiredStr(),
-    ruleSummary: requiredStr(),
-    unrepresentableEnforced: requiredBool(),
-    reviewedProvidersOnly: requiredBool(),
-    passed: requiredBool(),
-    greenCrossAdr: requiredStr(),
-    credentialCardsAdr: requiredStr(),
-    appIdentifier: requiredStr(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    gateName: reqStr(),
+    gateStatus: reqStr(),
+    executionPlane: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordHiramekiGateReceipt = defineCreateObjectAction({
-  objectType: hiramekiGateReceipt,
-  apiName: "record-hirameki-gate-receipt",
-  displayName: "RecordHiramekiGateReceipt",
-  description:
-    "Record an auditable HiramekiGateReceipt attesting G1-G9 charter compliance, unrepresentable predicates, G9 dataset contract, and deterministic SHA-256 digests.",
-  primaryKeyOption: "userInput",
+export const actionRecordFieldObservation = defineCreateObjectAction({
+  objectType: objTechnologyField,
+  apiName: "record-field-observation",
+  displayName: "Record Field Observation",
+  description: "Records a new observation against a technology field, updating the observation count and last observed timestamp.",
+  status: "active",
   parameterConfiguration: {
-    receiptId: requiredStr(),
-    gateId: requiredStr(),
-    snapshotId: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    allNineGatesPassed: requiredBool(),
-    unrepresentableVerified: requiredBool(),
-    datasetContractVerified: requiredBool(),
-    reviewedProvidersOnly: requiredBool(),
-    seedSha256: requiredStr(),
-    ontologyEdnSha256: requiredStr(),
-    sdkTreeSha256: requiredStr(),
-    sdkSha256: requiredStr(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    fieldName: reqStr(),
+    cpcSectionCode: reqStr(),
+    routeKind: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordHiramekiGateReceipt = defineCreateObjectAction({
+  objectType: objHiramekiGateReceipt,
+  apiName: "record-hirameki-gate-receipt",
+  displayName: "Record Hirameki Gate Receipt",
+  description: "Creates an immutable gate receipt capturing the outcome of a charter gate evaluation, including chokepoint risk level and decision rationale.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    receiptDigest: reqStr(),
+    chokepointRiskLevel: reqStr(),
+    decisionRationale: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordPatentReleaseClock = defineCreateObjectAction({
+  objectType: objPublicPatentRecord,
+  apiName: "record-patent-release-clock",
+  displayName: "Record Patent Release Clock",
+  description: "Updates the release clock start and expiry timestamps on a patent record, triggering downstream release map recalculation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    patentNumber: reqStr(),
+    jurisdiction: reqStr(),
+    patentStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFreezeReleaseMapSnapshot = defineCreateObjectAction({
+  objectType: objReleaseMapSnapshot,
+  apiName: "freeze-release-map-snapshot",
+  displayName: "Freeze Release Map Snapshot",
+  description: "Marks a release map snapshot as frozen and immutable, preventing further artifact or patent record additions.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    snapshotVersion: reqStr(),
+    artifactCount: reqInt(),
+    patentRecordCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

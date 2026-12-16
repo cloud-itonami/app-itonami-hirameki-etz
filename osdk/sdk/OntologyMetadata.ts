@@ -1,7 +1,7 @@
-export type $ExpectedClientVersion = '2.95.0';
-export const $osdkMetadata = { extraUserAgent: 'app-itonami-hirameki-etz/1' };
+export type $ExpectedClientVersion = '2.96.0';
+export const $osdkMetadata = { extraUserAgent: '@itonami/hirameki-etz-governance-osdk/1' };
 
-export const $ontologyRid = 'ri.ontology.itonami.ontology.app-itonami-hirameki-etz';
+export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-hirameki-etz-v1';
 /**
  * The RID of the Foundry branch this SDK was generated against, or
  * `undefined` if it was generated against the main branch.

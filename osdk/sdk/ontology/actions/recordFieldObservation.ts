@@ -11,35 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordFieldObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chokepointRisk: {
-      displayName: 'ChokepointRisk';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cpcSectionCode: {
+      displayName: 'CpcSectionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    cpcSection: {
-      displayName: 'CpcSection';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    cpcSubclass: {
-      displayName: 'CpcSubclass';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    designAround: {
-      displayName: 'DesignAround';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,23 +35,11 @@ export namespace recordFieldObservation {
       nullable: false;
       type: 'boolean';
     };
-    equitySignal: {
-      displayName: 'EquitySignal';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    essentiality: {
-      displayName: 'Essentiality';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    exclusivityLoad: {
-      displayName: 'ExclusivityLoad';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -71,119 +47,59 @@ export namespace recordFieldObservation {
       nullable: false;
       type: 'string';
     };
-    expiredShare: {
-      displayName: 'ExpiredShare';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    expiringSoonShare: {
-      displayName: 'ExpiringSoonShare';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    fieldId: {
-      displayName: 'FieldId';
+    fieldName: {
+      displayName: 'FieldName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ftoOpinion: {
-      displayName: 'FtoOpinion';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
     };
-    infringementVerdict: {
-      displayName: 'InfringementVerdict';
+    lastObservedAt: {
+      displayName: 'LastObservedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'timestamp';
     };
-    name: {
-      displayName: 'Name';
+    observationCount: {
+      displayName: 'ObservationCount';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    namedHhi: {
-      displayName: 'NamedHhi';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    note: {
-      displayName: 'Note';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    openLicenseShare: {
-      displayName: 'OpenLicenseShare';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    patentsEst: {
-      displayName: 'PatentsEst';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
-    personInventorTargeted: {
-      displayName: 'PersonInventorTargeted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    refYear: {
-      displayName: 'RefYear';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    releaseReadiness: {
-      displayName: 'ReleaseReadiness';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    route: {
-      displayName: 'Route';
+    routeKind: {
+      displayName: 'RouteKind';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    snapshotId: {
-      displayName: 'SnapshotId';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourcing: {
-      displayName: 'Sourcing';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    topAssignee: {
-      displayName: 'TopAssignee';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    topAssigneeShare: {
-      displayName: 'TopAssigneeShare';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -191,85 +107,49 @@ export namespace recordFieldObservation {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Record an observed CPC technology field concentration and release-readiness route while enforcing G1/G3/G4/G6 fail-closed charter gates.
+   * Records a new observation against a technology field, updating the observation count and last observed timestamp.
    */
   export interface Params {
-    readonly chokepointRisk: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cpcSection: ActionParam.PrimitiveType<'string'>;
+    readonly cpcSectionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly cpcSubclass: ActionParam.PrimitiveType<'string'>;
-
-    readonly designAround: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly equitySignal: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly essentiality: ActionParam.PrimitiveType<'double'>;
-
-    readonly exclusivityLoad: ActionParam.PrimitiveType<'double'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiredShare: ActionParam.PrimitiveType<'double'>;
+    readonly fieldName: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiringSoonShare: ActionParam.PrimitiveType<'double'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly fieldId: ActionParam.PrimitiveType<'string'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly ftoOpinion: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastObservedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly infringementVerdict: ActionParam.PrimitiveType<'boolean'>;
+    readonly observationCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly name: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly namedHhi: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly note: ActionParam.PrimitiveType<'string'>;
+    readonly routeKind: ActionParam.PrimitiveType<'string'>;
 
-    readonly openLicenseShare: ActionParam.PrimitiveType<'double'>;
-
-    readonly patentsEst: ActionParam.PrimitiveType<'integer'>;
-
-    readonly personInventorTargeted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly refYear: ActionParam.PrimitiveType<'integer'>;
-
-    readonly releaseReadiness: ActionParam.PrimitiveType<'double'>;
-
-    readonly route: ActionParam.PrimitiveType<'string'>;
-
-    readonly snapshotId: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourcing: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
-
-    readonly topAssignee: ActionParam.PrimitiveType<'string'>;
-
-    readonly topAssigneeShare: ActionParam.PrimitiveType<'integer'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record an observed CPC technology field concentration and release-readiness route while enforcing G1/G3/G4/G6 fail-closed charter gates.
+     * Records a new observation against a technology field, updating the observation count and last observed timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordFieldObservation.Params,
@@ -284,44 +164,34 @@ export namespace recordFieldObservation {
 }
 
 /**
- * Record an observed CPC technology field concentration and release-readiness route while enforcing G1/G3/G4/G6 fail-closed charter gates.
- * @param {ActionParam.PrimitiveType<"string">} chokepointRisk
- * @param {ActionParam.PrimitiveType<"string">} cpcSection
- * @param {ActionParam.PrimitiveType<"string">} cpcSubclass
- * @param {ActionParam.PrimitiveType<"boolean">} designAround
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Records a new observation against a technology field, updating the observation count and last observed timestamp.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} cpcSectionCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} equitySignal
- * @param {ActionParam.PrimitiveType<"double">} essentiality
- * @param {ActionParam.PrimitiveType<"double">} exclusivityLoad
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} expiredShare
- * @param {ActionParam.PrimitiveType<"double">} expiringSoonShare
- * @param {ActionParam.PrimitiveType<"string">} fieldId
- * @param {ActionParam.PrimitiveType<"boolean">} ftoOpinion
- * @param {ActionParam.PrimitiveType<"boolean">} infringementVerdict
- * @param {ActionParam.PrimitiveType<"string">} name
- * @param {ActionParam.PrimitiveType<"double">} namedHhi
- * @param {ActionParam.PrimitiveType<"string">} note
- * @param {ActionParam.PrimitiveType<"double">} openLicenseShare
- * @param {ActionParam.PrimitiveType<"integer">} patentsEst
- * @param {ActionParam.PrimitiveType<"boolean">} personInventorTargeted
- * @param {ActionParam.PrimitiveType<"integer">} refYear
- * @param {ActionParam.PrimitiveType<"double">} releaseReadiness
- * @param {ActionParam.PrimitiveType<"string">} route
- * @param {ActionParam.PrimitiveType<"string">} snapshotId
- * @param {ActionParam.PrimitiveType<"string">} sourcing
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} topAssignee
- * @param {ActionParam.PrimitiveType<"integer">} topAssigneeShare
+ * @param {ActionParam.PrimitiveType<"string">} fieldName
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastObservedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} [observationCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routeKind
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface recordFieldObservation extends ActionDefinition<recordFieldObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordFieldObservation';
-    description: 'Record an observed CPC technology field concentration and release-readiness route while enforcing G1/G3/G4/G6 fail-closed charter gates.';
-    displayName: 'RecordFieldObservation';
+    description: 'Records a new observation against a technology field, updating the observation count and last observed timestamp.';
+    displayName: 'Record Field Observation';
     modifiedEntities: {
       TechnologyField: {
         created: true;

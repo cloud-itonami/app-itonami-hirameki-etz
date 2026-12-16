@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hirameki-etz
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hiramekietzgovernance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-hirameki-etz")
+  (:iri-base "https://itonami.cloud/ns/hirameki-etz-governance#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :hirameki-etz-governance/HiramekiCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hirameki-etz-governance/entityId)
+    (:required [:hirameki-etz-governance/entityId :hirameki-etz-governance/gateName :hirameki-etz-governance/gateStatus :hirameki-etz-governance/executionPlane :hirameki-etz-governance/admittedAt :hirameki-etz-governance/isBlocking])
+    (:invariant "A HiramekiCharterGate must have a non-empty validationDigest before its gateStatus can transition to APPROVED; executionMode must be VALIDAT")
+    (:meaning "governance-checkpoint"))
+
+  (class :hirameki-etz-governance/PublicPatentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hirameki-etz-governance/entityId)
+    (:required [:hirameki-etz-governance/entityId :hirameki-etz-governance/patentNumber :hirameki-etz-governance/jurisdiction :hirameki-etz-governance/patentStatus :hirameki-etz-governance/releaseClockStart :hirameki-etz-governance/releaseClockExpiry :hirameki-etz-governance/openLicenseKind])
+    (:invariant "A PublicPatentRecord's releaseClockExpiry must be strictly after releaseClockStart, and patentStatus must not be LAPSED or ABANDONED when th")
+    (:meaning "temporal-boundary"))
+
+  (class :hirameki-etz-governance/TechnologyField
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hirameki-etz-governance/entityId)
+    (:required [:hirameki-etz-governance/entityId :hirameki-etz-governance/fieldName :hirameki-etz-governance/cpcSectionCode :hirameki-etz-governance/routeKind :hirameki-etz-governance/observationCount :hirameki-etz-governance/lastObservedAt :hirameki-etz-governance/isActive])
+    (:invariant "A TechnologyField's observationCount must be non-negative, and lastObservedAt must be null when observationCount is zero.")
+    (:meaning "observability-tracking"))
+
+  (class :hirameki-etz-governance/DatasetArtifactContract
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hirameki-etz-governance/entityId)
+    (:required [:hirameki-etz-governance/entityId :hirameki-etz-governance/artifactName :hirameki-etz-governance/operationStatus :hirameki-etz-governance/releaseStatus :hirameki-etz-governance/contractDigest :hirameki-etz-governance/signedAt :hirameki-etz-governance/isEnforceable])
+    (:invariant "A DatasetArtifactContract's isEnforceable must be true only when operationStatus is APPROVED or DEPLOYED and contractDigest is non-empty.")
+    (:meaning "contract-lifecycle"))
+
+  (class :hirameki-etz-governance/ReleaseMapSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hirameki-etz-governance/entityId)
+    (:required [:hirameki-etz-governance/entityId :hirameki-etz-governance/snapshotVersion :hirameki-etz-governance/artifactCount :hirameki-etz-governance/patentRecordCount :hirameki-etz-governance/capturedAt :hirameki-etz-governance/isFrozen :hirameki-etz-governance/coverageRatio])
+    (:invariant "Once a ReleaseMapSnapshot's isFrozen is true, no further datasetContracts or patentRecords may be linked to it.")
+    (:meaning "snapshot-integrity"))
+
+  (class :hirameki-etz-governance/HiramekiGateReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hirameki-etz-governance/entityId)
+    (:required [:hirameki-etz-governance/entityId :hirameki-etz-governance/receiptDigest :hirameki-etz-governance/chokepointRiskLevel :hirameki-etz-governance/decisionRationale :hirameki-etz-governance/issuedAt :hirameki-etz-governance/isFinal])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable receipt recording the outcome of a charter gate evaluation, including chokepoint risk assessment."))
+
+  (relation :hirameki-etz-governance/technologyFieldHasPatentRecord
+    (:from :hirameki-etz-governance/TechnologyField)
+    (:to :hirameki-etz-governance/PublicPatentRecord)
+    (:foreign-key :hirameki-etz-governance/entityId))
+
+  (relation :hirameki-etz-governance/technologyFieldHasDatasetContract
+    (:from :hirameki-etz-governance/TechnologyField)
+    (:to :hirameki-etz-governance/DatasetArtifactContract)
+    (:foreign-key :hirameki-etz-governance/entityId))
+
+  (relation :hirameki-etz-governance/hiramekiCharterGateProducedReceipt
+    (:from :hirameki-etz-governance/HiramekiCharterGate)
+    (:to :hirameki-etz-governance/HiramekiGateReceipt)
+    (:foreign-key :hirameki-etz-governance/entityId))
+
+  (relation :hirameki-etz-governance/datasetContractIncludedInSnapshot
+    (:from :hirameki-etz-governance/DatasetArtifactContract)
+    (:to :hirameki-etz-governance/ReleaseMapSnapshot)
+    (:foreign-key :hirameki-etz-governance/entityId))
+
+  (relation :hirameki-etz-governance/hiramekiCharterGateGovernsField
+    (:from :hirameki-etz-governance/HiramekiCharterGate)
+    (:to :hirameki-etz-governance/TechnologyField)
+    (:foreign-key :hirameki-etz-governance/entityId))
+
+  (cross-relation :hirameki-etz-governance/hiramekiEtzGovernanceToRepositoryAnchor
+    (:from :hirameki-etz-governance/HiramekiCharterGate)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hirameki-etz-governance/repositoryAnchorId))
+
+  (cross-relation :hirameki-etz-governance/hiramekiEtzGovernanceToCanonicalParent
+    (:from :hirameki-etz-governance/HiramekiCharterGate)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hirameki-etz-governance/canonicalTargetId))
+
+  (action :hirameki-etz-governance/evaluate-hirameki-charter-gate
+    (:target :hirameki-etz-governance/HiramekiCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates whether a charter gate should transition from PENDING to APPROVED or REJECTED based on chokepoint risk and validation digest consistency."))
+
+  (action :hirameki-etz-governance/record-field-observation
+    (:target :hirameki-etz-governance/TechnologyField)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new observation against a technology field, updating the observation count and last observed timestamp."))
+
+  (action :hirameki-etz-governance/record-hirameki-gate-receipt
+    (:target :hirameki-etz-governance/HiramekiGateReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates an immutable gate receipt capturing the outcome of a charter gate evaluation, including chokepoint risk level and decision rationale."))
+
+  (action :hirameki-etz-governance/record-patent-release-clock
+    (:target :hirameki-etz-governance/PublicPatentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the release clock start and expiry timestamps on a patent record, triggering downstream release map recalculation."))
+
+  (action :hirameki-etz-governance/freeze-release-map-snapshot
+    (:target :hirameki-etz-governance/ReleaseMapSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a release map snapshot as frozen and immutable, preventing further artifact or patent record additions."))
+
+)

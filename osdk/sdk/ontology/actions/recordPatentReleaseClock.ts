@@ -11,23 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordPatentReleaseClock {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignee: {
-      displayName: 'Assignee';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    designAround: {
-      displayName: 'DesignAround';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,11 +29,11 @@ export namespace recordPatentReleaseClock {
       nullable: false;
       type: 'boolean';
     };
-    essentiality: {
-      displayName: 'Essentiality';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,23 +41,11 @@ export namespace recordPatentReleaseClock {
       nullable: false;
       type: 'string';
     };
-    fieldId: {
-      displayName: 'FieldId';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    filingYear: {
-      displayName: 'FilingYear';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    grantYear: {
-      displayName: 'GrantYear';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     jurisdiction: {
       displayName: 'Jurisdiction';
@@ -71,29 +53,23 @@ export namespace recordPatentReleaseClock {
       nullable: false;
       type: 'string';
     };
-    note: {
-      displayName: 'Note';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    openLicenseKind: {
+      displayName: 'OpenLicenseKind';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    patentNumber: {
+      displayName: 'PatentNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    openLicense: {
-      displayName: 'OpenLicense';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    patentId: {
-      displayName: 'PatentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    patentImposesOn: {
-      displayName: 'PatentImposesOn';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
     };
     patentStatus: {
       displayName: 'PatentStatus';
@@ -101,41 +77,29 @@ export namespace recordPatentReleaseClock {
       nullable: false;
       type: 'string';
     };
-    personInventorData: {
-      displayName: 'PersonInventorData';
+    releaseClockExpiry: {
+      displayName: 'ReleaseClockExpiry';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'timestamp';
     };
-    releaseStatus: {
-      displayName: 'ReleaseStatus';
+    releaseClockStart: {
+      displayName: 'ReleaseClockStart';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    sourcing: {
-      displayName: 'Sourcing';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    termYears: {
-      displayName: 'TermYears';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    title: {
-      displayName: 'Title';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -143,77 +107,49 @@ export namespace recordPatentReleaseClock {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    yearsToExpiry: {
-      displayName: 'YearsToExpiry';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Record an exemplar public patent release-clock observation (the gated object, never an imposing holder per G2; no design-around per G4; no person inventor per G6).
+   * Updates the release clock start and expiry timestamps on a patent record, triggering downstream release map recalculation.
    */
   export interface Params {
-    readonly assignee: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly designAround: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly essentiality: ActionParam.PrimitiveType<'double'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fieldId: ActionParam.PrimitiveType<'string'>;
-
-    readonly filingYear: ActionParam.PrimitiveType<'integer'>;
-
-    readonly grantYear: ActionParam.PrimitiveType<'integer'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly jurisdiction: ActionParam.PrimitiveType<'string'>;
 
-    readonly note: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly openLicense: ActionParam.PrimitiveType<'string'>;
+    readonly openLicenseKind?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly patentId: ActionParam.PrimitiveType<'string'>;
-
-    readonly patentImposesOn: ActionParam.PrimitiveType<'boolean'>;
+    readonly patentNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly patentStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly personInventorData: ActionParam.PrimitiveType<'boolean'>;
+    readonly releaseClockExpiry?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly releaseStatus: ActionParam.PrimitiveType<'string'>;
+    readonly releaseClockStart?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sourcing: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
-
-    readonly termYears: ActionParam.PrimitiveType<'integer'>;
-
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly yearsToExpiry: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record an exemplar public patent release-clock observation (the gated object, never an imposing holder per G2; no design-around per G4; no person inventor per G6).
+     * Updates the release clock start and expiry timestamps on a patent record, triggering downstream release map recalculation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordPatentReleaseClock.Params,
@@ -228,37 +164,34 @@ export namespace recordPatentReleaseClock {
 }
 
 /**
- * Record an exemplar public patent release-clock observation (the gated object, never an imposing holder per G2; no design-around per G4; no person inventor per G6).
- * @param {ActionParam.PrimitiveType<"string">} assignee
- * @param {ActionParam.PrimitiveType<"boolean">} designAround
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Updates the release clock start and expiry timestamps on a patent record, triggering downstream release map recalculation.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} essentiality
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fieldId
- * @param {ActionParam.PrimitiveType<"integer">} filingYear
- * @param {ActionParam.PrimitiveType<"integer">} grantYear
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} jurisdiction
- * @param {ActionParam.PrimitiveType<"string">} note
- * @param {ActionParam.PrimitiveType<"string">} openLicense
- * @param {ActionParam.PrimitiveType<"string">} patentId
- * @param {ActionParam.PrimitiveType<"boolean">} patentImposesOn
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [openLicenseKind]
+ * @param {ActionParam.PrimitiveType<"string">} patentNumber
  * @param {ActionParam.PrimitiveType<"string">} patentStatus
- * @param {ActionParam.PrimitiveType<"boolean">} personInventorData
- * @param {ActionParam.PrimitiveType<"string">} releaseStatus
- * @param {ActionParam.PrimitiveType<"string">} sourcing
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"integer">} termYears
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"timestamp">} [releaseClockExpiry]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [releaseClockStart]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
- * @param {ActionParam.PrimitiveType<"integer">} yearsToExpiry
  */
 export interface recordPatentReleaseClock extends ActionDefinition<recordPatentReleaseClock.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordPatentReleaseClock';
-    description: 'Record an exemplar public patent release-clock observation (the gated object, never an imposing holder per G2; no design-around per G4; no person inventor per G6).';
-    displayName: 'RecordPatentReleaseClock';
+    description: 'Updates the release clock start and expiry timestamps on a patent record, triggering downstream release map recalculation.';
+    displayName: 'Record Patent Release Clock';
     modifiedEntities: {
       PublicPatentRecord: {
         created: true;

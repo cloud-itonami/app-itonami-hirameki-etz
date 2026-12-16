@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TechnologyField } from './TechnologyField.js';
 import type { DatasetArtifactContract } from './DatasetArtifactContract.js';
-import type { HiramekiCharterGate } from './HiramekiCharterGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,107 +17,58 @@ import type {
 
 export namespace ReleaseMapSnapshot {
   export type PropertyKeys =
-    | 'actorDomain'
-    | 'actorGlyph'
-    | 'actorId'
-    | 'corpusWorldEst'
-    | 'datasetCidv1'
-    | 'datasetRevision'
-    | 'datomCount'
-    | 'datomsSha256'
-    | 'designAround'
-    | 'dryRunVerified'
+    | 'artifactCount'
+    | 'canonicalTargetId'
+    | 'capturedAt'
+    | 'coverageRatio'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'equitySignal'
+    | 'entityId'
     | 'executionMode'
-    | 'fieldCount'
-    | 'ftoOpinion'
-    | 'infringementVerdict'
-    | 'manifestSha256'
-    | 'nonMurakumoNarration'
-    | 'ontologyEdnSha256'
-    | 'patentCount'
-    | 'patentImposesOn'
-    | 'personInventorData'
-    | 'refYear'
-    | 'schemaEdnSha256'
-    | 'sectionsCovered'
-    | 'sectionsGap'
-    | 'sectionsTarget'
-    | 'seedSha256'
-    | 'serverHeldKey'
-    | 'snapshotId'
-    | 'status'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'governanceStatus'
+    | 'isFrozen'
+    | 'ontologyVerificationState'
+    | 'patentRecordCount'
+    | 'repositoryAnchorId'
+    | 'snapshotVersion'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly charterGates: HiramekiCharterGate.ObjectSet;
-    readonly datasetArtifacts: DatasetArtifactContract.ObjectSet;
-    readonly technologyFields: TechnologyField.ObjectSet;
+    readonly datasetContracts: $SingleLinkAccessor<DatasetArtifactContract>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorDomain'
+     *   display name: 'ArtifactCount'
      */
-    readonly actorDomain: $PropType['string'] | undefined;
+    readonly artifactCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorGlyph'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorGlyph: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CapturedAt'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly capturedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CorpusWorldEst'
+     *   display name: 'CoverageRatio'
      */
-    readonly corpusWorldEst: $PropType['integer'] | undefined;
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DatasetCidv1'
+     *   display name: 'CreatedAt'
      */
-    readonly datasetCidv1: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatasetRevision'
-     */
-    readonly datasetRevision: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomCount'
-     */
-    readonly datomCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomsSha256'
-     */
-    readonly datomsSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DesignAround'
-     */
-    readonly designAround: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -129,9 +78,9 @@ export namespace ReleaseMapSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'EquitySignal'
+     *   display name: 'EntityId'
      */
-    readonly equitySignal: $PropType['boolean'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -141,123 +90,51 @@ export namespace ReleaseMapSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'FieldCount'
+     *   display name: 'GovernanceStatus'
      */
-    readonly fieldCount: $PropType['integer'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FtoOpinion'
+     *   display name: 'IsFrozen'
      */
-    readonly ftoOpinion: $PropType['boolean'] | undefined;
+    readonly isFrozen: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InfringementVerdict'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly infringementVerdict: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestSha256'
+     *   display name: 'PatentRecordCount'
      */
-    readonly manifestSha256: $PropType['string'] | undefined;
+    readonly patentRecordCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NonMurakumoNarration'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly nonMurakumoNarration: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OntologyEdnSha256'
+     *   display name: 'SnapshotVersion'
      */
-    readonly ontologyEdnSha256: $PropType['string'] | undefined;
+    readonly snapshotVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatentCount'
+     *   display name: 'UpdatedAt'
      */
-    readonly patentCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PatentImposesOn'
-     */
-    readonly patentImposesOn: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PersonInventorData'
-     */
-    readonly personInventorData: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RefYear'
-     */
-    readonly refYear: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SchemaEdnSha256'
-     */
-    readonly schemaEdnSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SectionsCovered'
-     */
-    readonly sectionsCovered: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SectionsGap'
-     */
-    readonly sectionsGap: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SectionsTarget'
-     */
-    readonly sectionsTarget: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SeedSha256'
-     */
-    readonly seedSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ServerHeldKey'
-     */
-    readonly serverHeldKey: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotId'
-     */
-    readonly snapshotId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -279,16 +156,16 @@ export interface ReleaseMapSnapshot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ReleaseMapSnapshot';
-  primaryKeyApiName: 'snapshotId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ReleaseMapSnapshot.ObjectSet;
     props: ReleaseMapSnapshot.Props;
     linksType: ReleaseMapSnapshot.Links;
     strictProps: ReleaseMapSnapshot.StrictProps;
-    requiredProps: 'snapshotId';
+    requiredProps: 'entityId';
     apiName: 'ReleaseMapSnapshot';
-    description: 'Observation snapshot of the Hirameki 閃 public-patent release map (exclusivity->commons) over Kotoba EAVT seed, ontology, schema, and manifest artifacts.';
+    description: 'An immutable point-in-time snapshot of the release map, capturing which artifacts and patent records are included in a release.';
     displayName: 'Release Map Snapshot';
     icon: {
       type: 'blueprint';
@@ -297,80 +174,48 @@ export interface ReleaseMapSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGates: $ObjectMetadata.Link<HiramekiCharterGate, true>;
-      datasetArtifacts: $ObjectMetadata.Link<DatasetArtifactContract, true>;
-      technologyFields: $ObjectMetadata.Link<TechnologyField, true>;
+      datasetContracts: $ObjectMetadata.Link<DatasetArtifactContract, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'snapshotId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorDomain'
+       *   display name: 'ArtifactCount'
        */
-      actorDomain: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorGlyph'
+       *   display name: 'CanonicalTargetId'
        */
-      actorGlyph: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CapturedAt'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CorpusWorldEst'
+       *   display name: 'CoverageRatio'
        */
-      corpusWorldEst: $PropertyDef<'integer', 'nullable', 'single'>;
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DatasetCidv1'
+       *   display name: 'CreatedAt'
        */
-      datasetCidv1: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatasetRevision'
-       */
-      datasetRevision: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomCount'
-       */
-      datomCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomsSha256'
-       */
-      datomsSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DesignAround'
-       */
-      designAround: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -380,9 +225,9 @@ export interface ReleaseMapSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquitySignal'
+       *   display name: 'EntityId'
        */
-      equitySignal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -392,127 +237,55 @@ export interface ReleaseMapSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FieldCount'
+       *   display name: 'GovernanceStatus'
        */
-      fieldCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FtoOpinion'
+       *   display name: 'IsFrozen'
        */
-      ftoOpinion: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isFrozen: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InfringementVerdict'
+       *   display name: 'OntologyVerificationState'
        */
-      infringementVerdict: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestSha256'
+       *   display name: 'PatentRecordCount'
        */
-      manifestSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      patentRecordCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NonMurakumoNarration'
+       *   display name: 'RepositoryAnchorId'
        */
-      nonMurakumoNarration: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OntologyEdnSha256'
+       *   display name: 'SnapshotVersion'
        */
-      ontologyEdnSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      snapshotVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatentCount'
+       *   display name: 'UpdatedAt'
        */
-      patentCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PatentImposesOn'
-       */
-      patentImposesOn: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PersonInventorData'
-       */
-      personInventorData: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RefYear'
-       */
-      refYear: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SchemaEdnSha256'
-       */
-      schemaEdnSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SectionsCovered'
-       */
-      sectionsCovered: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SectionsGap'
-       */
-      sectionsGap: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SectionsTarget'
-       */
-      sectionsTarget: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SeedSha256'
-       */
-      seedSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ServerHeldKey'
-       */
-      serverHeldKey: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotId'
-       */
-      snapshotId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.ReleaseMapSnapshot';
     status: 'ACTIVE';
-    titleProperty: 'actorDomain';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -522,7 +295,7 @@ export const ReleaseMapSnapshot = {
   type: 'object',
   apiName: 'ReleaseMapSnapshot',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'snapshotId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ReleaseMapSnapshot',

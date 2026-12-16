@@ -11,41 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateHiramekiCharterGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorGlyph: {
-      displayName: 'ActorGlyph';
+    admittedAt: {
+      displayName: 'AdmittedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    actorId: {
-      displayName: 'ActorId';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    adrId: {
-      displayName: 'AdrId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    appIdentifier: {
-      displayName: 'AppIdentifier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    credentialCardsAdr: {
-      displayName: 'CredentialCardsAdr';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,20 +35,20 @@ export namespace evaluateHiramekiCharterGate {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    gateCode: {
-      displayName: 'GateCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gateId: {
-      displayName: 'GateId';
+    executionPlane: {
+      displayName: 'ExecutionPlane';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,47 +59,41 @@ export namespace evaluateHiramekiCharterGate {
       nullable: false;
       type: 'string';
     };
-    greenCrossAdr: {
-      displayName: 'GreenCrossAdr';
+    gateStatus: {
+      displayName: 'GateStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    passed: {
-      displayName: 'Passed';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isBlocking: {
+      displayName: 'IsBlocking';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
     };
-    reviewedProvidersOnly: {
-      displayName: 'ReviewedProvidersOnly';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    ruleSummary: {
-      displayName: 'RuleSummary';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    snapshotId: {
-      displayName: 'SnapshotId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    unrepresentableEnforced: {
-      displayName: 'UnrepresentableEnforced';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -125,63 +101,47 @@ export namespace evaluateHiramekiCharterGate {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Evaluate and record a HiramekiCharterGate enforcing G1-G9 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
+   * Evaluates whether a charter gate should transition from PENDING to APPROVED or REJECTED based on chokepoint risk and validation digest consistency.
    */
   export interface Params {
-    readonly actorGlyph: ActionParam.PrimitiveType<'string'>;
+    readonly admittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly actorId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly adrId: ActionParam.PrimitiveType<'string'>;
-
-    readonly appIdentifier: ActionParam.PrimitiveType<'string'>;
-
-    readonly credentialCardsAdr: ActionParam.PrimitiveType<'string'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateCode: ActionParam.PrimitiveType<'string'>;
-
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
+    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
 
     readonly gateName: ActionParam.PrimitiveType<'string'>;
 
-    readonly greenCrossAdr: ActionParam.PrimitiveType<'string'>;
+    readonly gateStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly passed: ActionParam.PrimitiveType<'boolean'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewedProvidersOnly: ActionParam.PrimitiveType<'boolean'>;
+    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly ruleSummary: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly snapshotId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
-
-    readonly unrepresentableEnforced: ActionParam.PrimitiveType<'boolean'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate and record a HiramekiCharterGate enforcing G1-G9 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
+     * Evaluates whether a charter gate should transition from PENDING to APPROVED or REJECTED based on chokepoint risk and validation digest consistency.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateHiramekiCharterGate.Params,
@@ -196,33 +156,33 @@ export namespace evaluateHiramekiCharterGate {
 }
 
 /**
- * Evaluate and record a HiramekiCharterGate enforcing G1-G9 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.
- * @param {ActionParam.PrimitiveType<"string">} actorGlyph
- * @param {ActionParam.PrimitiveType<"string">} actorId
- * @param {ActionParam.PrimitiveType<"string">} adrId
- * @param {ActionParam.PrimitiveType<"string">} appIdentifier
- * @param {ActionParam.PrimitiveType<"string">} credentialCardsAdr
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Evaluates whether a charter gate should transition from PENDING to APPROVED or REJECTED based on chokepoint risk and validation digest consistency.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [admittedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateCode
- * @param {ActionParam.PrimitiveType<"string">} gateId
+ * @param {ActionParam.PrimitiveType<"string">} executionPlane
  * @param {ActionParam.PrimitiveType<"string">} gateName
- * @param {ActionParam.PrimitiveType<"string">} greenCrossAdr
- * @param {ActionParam.PrimitiveType<"boolean">} passed
- * @param {ActionParam.PrimitiveType<"boolean">} reviewedProvidersOnly
- * @param {ActionParam.PrimitiveType<"string">} ruleSummary
- * @param {ActionParam.PrimitiveType<"string">} snapshotId
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"boolean">} unrepresentableEnforced
+ * @param {ActionParam.PrimitiveType<"string">} gateStatus
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface evaluateHiramekiCharterGate extends ActionDefinition<evaluateHiramekiCharterGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateHiramekiCharterGate';
-    description: 'Evaluate and record a HiramekiCharterGate enforcing G1-G9 structural gates, Green-Cross ADR-2608130100, and Credential Cards ADR-0093.';
-    displayName: 'EvaluateHiramekiCharterGate';
+    description: 'Evaluates whether a charter gate should transition from PENDING to APPROVED or REJECTED based on chokepoint risk and validation digest consistency.';
+    displayName: 'Evaluate Hirameki Charter Gate';
     modifiedEntities: {
       HiramekiCharterGate: {
         created: true;

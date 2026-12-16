@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReleaseMapSnapshot } from './ReleaseMapSnapshot.js';
-import type { CpcSectionAggregate } from './CpcSectionAggregate.js';
 import type { PublicPatentRecord } from './PublicPatentRecord.js';
+import type { DatasetArtifactContract } from './DatasetArtifactContract.js';
+import type { HiramekiCharterGate } from './HiramekiCharterGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,75 +19,48 @@ import type {
 
 export namespace TechnologyField {
   export type PropertyKeys =
-    | 'chokepointRisk'
-    | 'cpcSection'
-    | 'cpcSubclass'
-    | 'designAround'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'cpcSectionCode'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'equitySignal'
-    | 'essentiality'
-    | 'exclusivityLoad'
+    | 'entityId'
     | 'executionMode'
-    | 'expiredShare'
-    | 'expiringSoonShare'
-    | 'fieldId'
-    | 'ftoOpinion'
-    | 'infringementVerdict'
-    | 'name'
-    | 'namedHhi'
-    | 'note'
-    | 'openLicenseShare'
-    | 'patentsEst'
-    | 'personInventorTargeted'
-    | 'refYear'
-    | 'releaseReadiness'
-    | 'route'
-    | 'snapshotId'
-    | 'sourcing'
-    | 'status'
-    | 'topAssignee'
-    | 'topAssigneeShare'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'fieldName'
+    | 'governanceStatus'
+    | 'isActive'
+    | 'lastObservedAt'
+    | 'observationCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routeKind'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly cpcSectionAggregate: $SingleLinkAccessor<CpcSectionAggregate>;
-    readonly publicPatents: PublicPatentRecord.ObjectSet;
-    readonly releaseMapSnapshot: $SingleLinkAccessor<ReleaseMapSnapshot>;
+    readonly charterGates: $SingleLinkAccessor<HiramekiCharterGate>;
+    readonly datasetContracts: DatasetArtifactContract.ObjectSet;
+    readonly patentRecords: PublicPatentRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChokepointRisk'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chokepointRisk: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CpcSection'
+     *   display name: 'CpcSectionCode'
      */
-    readonly cpcSection: $PropType['string'] | undefined;
+    readonly cpcSectionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CpcSubclass'
+     *   display name: 'CreatedAt'
      */
-    readonly cpcSubclass: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DesignAround'
-     */
-    readonly designAround: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -97,21 +70,9 @@ export namespace TechnologyField {
     /**
      *   property status: active
      *
-     *   display name: 'EquitySignal'
+     *   display name: 'EntityId'
      */
-    readonly equitySignal: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Essentiality'
-     */
-    readonly essentiality: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExclusivityLoad'
-     */
-    readonly exclusivityLoad: $PropType['double'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -121,129 +82,63 @@ export namespace TechnologyField {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiredShare'
+     *   display name: 'FieldName'
      */
-    readonly expiredShare: $PropType['double'] | undefined;
+    readonly fieldName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExpiringSoonShare'
+     *   display name: 'GovernanceStatus'
      */
-    readonly expiringSoonShare: $PropType['double'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FieldId'
+     *   display name: 'IsActive'
      */
-    readonly fieldId: $PropType['string'];
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FtoOpinion'
+     *   display name: 'LastObservedAt'
      */
-    readonly ftoOpinion: $PropType['boolean'] | undefined;
+    readonly lastObservedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InfringementVerdict'
+     *   display name: 'ObservationCount'
      */
-    readonly infringementVerdict: $PropType['boolean'] | undefined;
+    readonly observationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NamedHhi'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly namedHhi: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Note'
+     *   display name: 'RouteKind'
      */
-    readonly note: $PropType['string'] | undefined;
+    readonly routeKind: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenLicenseShare'
+     *   display name: 'UpdatedAt'
      */
-    readonly openLicenseShare: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PatentsEst'
-     */
-    readonly patentsEst: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PersonInventorTargeted'
-     */
-    readonly personInventorTargeted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RefYear'
-     */
-    readonly refYear: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReleaseReadiness'
-     */
-    readonly releaseReadiness: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Route'
-     */
-    readonly route: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotId'
-     */
-    readonly snapshotId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Sourcing'
-     */
-    readonly sourcing: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TopAssignee'
-     */
-    readonly topAssignee: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TopAssigneeShare'
-     */
-    readonly topAssigneeShare: $PropType['integer'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -265,16 +160,16 @@ export interface TechnologyField extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TechnologyField';
-  primaryKeyApiName: 'fieldId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TechnologyField.ObjectSet;
     props: TechnologyField.Props;
     linksType: TechnologyField.Links;
     strictProps: TechnologyField.StrictProps;
-    requiredProps: 'fieldId';
+    requiredProps: 'entityId';
     apiName: 'TechnologyField';
-    description: 'CPC/IPC technology subclass concentration unit carrying org-level assignee exclusivity shares, named-HHI lower bound, release-readiness buffer, and release route (G1-G6).';
+    description: 'A domain-specific technology area that maps to CPC sections and governs which patent records and dataset artifacts are associated.';
     displayName: 'Technology Field';
     icon: {
       type: 'blueprint';
@@ -283,50 +178,38 @@ export interface TechnologyField extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      HiramekiGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cpcSectionAggregate: $ObjectMetadata.Link<CpcSectionAggregate, false>;
-      publicPatents: $ObjectMetadata.Link<PublicPatentRecord, true>;
-      releaseMapSnapshot: $ObjectMetadata.Link<ReleaseMapSnapshot, false>;
+      charterGates: $ObjectMetadata.Link<HiramekiCharterGate, false>;
+      datasetContracts: $ObjectMetadata.Link<DatasetArtifactContract, true>;
+      patentRecords: $ObjectMetadata.Link<PublicPatentRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'fieldId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChokepointRisk'
+       *   display name: 'CanonicalTargetId'
        */
-      chokepointRisk: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CpcSection'
+       *   display name: 'CpcSectionCode'
        */
-      cpcSection: $PropertyDef<'string', 'nullable', 'single'>;
+      cpcSectionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CpcSubclass'
+       *   display name: 'CreatedAt'
        */
-      cpcSubclass: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DesignAround'
-       */
-      designAround: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -336,21 +219,9 @@ export interface TechnologyField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EquitySignal'
+       *   display name: 'EntityId'
        */
-      equitySignal: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Essentiality'
-       */
-      essentiality: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExclusivityLoad'
-       */
-      exclusivityLoad: $PropertyDef<'double', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -360,133 +231,67 @@ export interface TechnologyField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiredShare'
+       *   display name: 'FieldName'
        */
-      expiredShare: $PropertyDef<'double', 'nullable', 'single'>;
+      fieldName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExpiringSoonShare'
+       *   display name: 'GovernanceStatus'
        */
-      expiringSoonShare: $PropertyDef<'double', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FieldId'
+       *   display name: 'IsActive'
        */
-      fieldId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FtoOpinion'
+       *   display name: 'LastObservedAt'
        */
-      ftoOpinion: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastObservedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InfringementVerdict'
+       *   display name: 'ObservationCount'
        */
-      infringementVerdict: $PropertyDef<'boolean', 'nullable', 'single'>;
+      observationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'OntologyVerificationState'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NamedHhi'
+       *   display name: 'RepositoryAnchorId'
        */
-      namedHhi: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Note'
+       *   display name: 'RouteKind'
        */
-      note: $PropertyDef<'string', 'nullable', 'single'>;
+      routeKind: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenLicenseShare'
+       *   display name: 'UpdatedAt'
        */
-      openLicenseShare: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PatentsEst'
-       */
-      patentsEst: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PersonInventorTargeted'
-       */
-      personInventorTargeted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RefYear'
-       */
-      refYear: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReleaseReadiness'
-       */
-      releaseReadiness: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Route'
-       */
-      route: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotId'
-       */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Sourcing'
-       */
-      sourcing: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TopAssignee'
-       */
-      topAssignee: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TopAssigneeShare'
-       */
-      topAssigneeShare: $PropertyDef<'integer', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.TechnologyField';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -496,7 +301,7 @@ export const TechnologyField = {
   type: 'object',
   apiName: 'TechnologyField',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'fieldId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TechnologyField',
